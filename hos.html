@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Facility</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: white;
+            margin-bottom: 20px;
+        }
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: white;
+            width: 48%;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            transition: transform 0.4s, box-shadow 0.4s;
+            position: relative;
+        }
+        .card:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+        }
+        .card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+        }
+        .card-content {
+            padding: 25px;
+        }
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #222;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .card-text {
+            color:#1f2833;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        @media (max-width: 768px) {
+            .cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">HOSTEL </h1>
+        <p class="subtitle">Our college hostel provides a safe, comfortable, and student-friendly environment with spacious, well-furnished rooms. Hygienic and nutritious meals are served daily in a clean dining hall. Dedicated study areas, and recreational facilities ensure a balanced lifestyle.</p>
+        <img src="https://career.webindia123.com/career/institutes/aspupload/Uploads/all-states/10582/8_main.jpg">
+        <div class="cards">
+            <!-- Card 1 -->
+            <div class="card">
+                
+                <div class="card-content">
+                    <h3 class="card-title">Spacious and Furnished Rooms</h3>
+                    <p class="card-text">Each room is designed to provide ample space, proper ventilation, and modern furnishings including study tables, wardrobes, and comfortable bedding, ensuring a stress-free stay.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="card">
+                
+                <div class="card-content">
+                    <h3 class="card-title">Nutritious Dining Facility</h3>
+                    <p class="card-text">A well-maintained mess serves hygienic and nutritious meals three times a day. The menu is carefully planned to provide a balanced diet, catering to different tastes and preferences.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="card">
+                
+                <div class="card-content">
+                    <h3 class="card-title">24/7 Security and Safety</h3>
+                    <p class="card-text">Ensuring student safety is our top priority. The hostel has round-the-clock security, CCTV surveillance, and biometric access to ensure a secure and peaceful environment.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="card">
+                
+                <div class="card-content">
+                    <h3 class="card-title">Medical Assistance and Emergency Care</h3>
+                    <p class="card-text">A dedicated medical room and first-aid services are available within the hostel. In case of emergencies, immediate medical attention is provided with access to nearby hospitals.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

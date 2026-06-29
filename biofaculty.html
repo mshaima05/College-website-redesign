@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Profiles</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+
+    <style>
+        
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f1f1f1, #e2e8f0);
+            color: black;
+            text-align: center;
+        }
+
+        .faculty-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Auto adjusts to screen size */
+            gap: 20px;
+            justify-content: center;
+            margin: 20px auto;
+            max-width: 1200px;
+            padding: 20px;
+        }
+
+        .faculty-card {
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            color: white;
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .faculty-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .faculty-card h2 {
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .faculty-card p {
+            font-size: 14px;
+            color: #e0e0e0;
+        }
+
+        .view-profile-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 5px 10px rgba(0, 114, 255, 0.5);
+        }
+
+        .view-profile-btn:hover {
+            background: linear-gradient(45deg, #0072ff, #00c6ff);
+            box-shadow: 0 7px 15px rgba(0, 114, 255, 0.7);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .faculty-container {
+                grid-template-columns: 1fr; /* Single column for small screens */
+            }
+        }
+        h1{
+            padding-top:20px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color:#1b1b5d"><bold>Meet Our Esteemed Faculty</bold></h1>
+    <div class="faculty-container">
+        <div class="faculty-card">
+            <img src="https://idhayapdy.ac.in/cms/web/user/staff/MARY%20BRITTO-3628852-Dr.%20S.%20Mary%20Britto.jpg" alt="Faculty Member">
+            <h2>Dr. S. MARY BRITTO
+                </h2>
+                <p>Experience: 19 years, 10 months, 10 days</p>
+            <p>Vice Principal</p>
+            
+            
+        </div>
+        <div class="faculty-card">
+            <img src="https://idhayapdy.ac.in/cms/web/user/staff/VIJAYALAKSHMI-5323003-Dr.D.%20vijayalakshmi.jpg" alt="Faculty Member">
+            <h2>Dr. D. VIJAYALAKSHMI</h2>
+            <p>Experience: 0 years, 10 months, 5 days</p>
+            <p>HEAD OF THE DEPARTMENT</p>
+            
+        </div>
+        <div class="faculty-card">
+            <img src="https://idhayapdy.ac.in/cms/web/user/staff/KANIMOZHI-4869409-Dr.%20K.%20Kanimozhi.jpg" alt="Faculty Member">
+            <h2>Mrs. K. KANIMOZHI </h2>
+            <p>Experience: 1 years, 2 months, 1 days</p>
+            <p>ASSISTANT PROFESSOR</p>
+            
+        </div>
+        <div class="faculty-card">
+            <img src="https://idhayapdy.ac.in/cms/web/user/staff/KALAIVANI-9424772-Dr.M.%20Kalaivani.jpg" alt="Faculty Member">
+            <h2>Dr. M. KALAIVANI</h2>
+            <p>Experience: 0 years, 10 months, 5 days
+            </p>
+            <p>ASSISTANT PROFESSOR</p>
+            
+        </div>
+
+        
+        
+    </div>
+</body>
+</html>

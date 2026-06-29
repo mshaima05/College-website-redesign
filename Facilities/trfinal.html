@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Transportation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            background: rgba(31, 40, 51, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            margin: auto;
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: #4cc3bb;
+            margin-bottom: 10px;
+        }
+
+        .tab-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .tab {
+            background: #4cc3bb;
+            color: #1f2833;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .tab:hover {
+            background: #388e8e;
+        }
+
+        .content {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .active-content {
+            display: block;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: 0.3s ease-in-out;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>College Transportation</h1>
+
+        <div class="tab-container">
+            <div class="tab" onclick="showContent('buses')">Comfortable Buses</div>
+            <div class="tab" onclick="showContent('routes')">Smart Routes</div>
+        </div>
+
+        <div id="buses" class="content active-content">
+            <h2>Comfortable Buses</h2>
+            <p>Our college provides well-maintained, spacious, and safe buses for students' daily commute. Each bus is equipped with comfortable seating, air conditioning, and safety features to ensure a pleasant travel experience.</p>
+            <p>Our transportation system operates on fixed schedules, ensuring students arrive at their destinations on time.</p>
+
+            <div class="gallery">
+                <img src="https://www.idhayapdy.ac.in/cms/web/upload/gallery/front/220306-WhatsApp%20Image%202024-10-10%20at%206.49.17%20PM.jpeg" alt="Luxury Buses">
+                <img src="https://content3.jdmagicbox.com/comp/pondicherry/y6/0413px413.x413.120529160146.j4y6/catalogue/idhaya-college-of-arts-and-science-for-women-lawspet-pondicherry-pondicherry-medical-colleges-vuzpvr1ea8.jpg" alt="Spacious Seating">
+            </div>
+        </div>
+
+        <div id="routes" class="content">
+            <h2>Smart Route Planning</h2>
+            <p>Our transportation system covers all major areas with well-optimized routes for students' convenience. Routes are carefully planned to reduce travel time and provide easy accessibility to campus.</p>
+            <p>Real-time tracking ensures parents and students are always informed about the bus's location, enhancing safety and reliability.</p>
+
+            <div class="gallery">
+                <img src="https://www.idhayapdy.ac.in/cms/web/upload/gallery/front/3024003-WhatsApp%20Image%202024-12-14%20at%203.31.10%20PM.jpeg" alt="Bus Route Map">
+                <img src="https://www.idhayapdy.ac.in/cms/web/upload/gallery/front/220306-WhatsApp%20Image%202024-10-10%20at%206.49.17%20PM.jpeg" alt="Optimized Routes">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showContent(section) {
+            document.querySelectorAll('.content').forEach(content => {
+                content.classList.remove('active-content');
+            });
+            document.getElementById(section).classList.add('active-content');
+        }
+    </script>
+</body>
+</html>

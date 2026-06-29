@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Card Layout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: linear-gradient(0deg, #66FCF1, #1F2833);
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            padding: 20px;
+            border: 2px solid transparent;
+            clip-path: polygon(0 10%, 10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: #000000; /* Highlight border on hover */
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 20px 20px 0 0; /* Rounded top corners */
+        }
+
+        .card h3 {
+            margin: 15px 0 5px;
+            font-size: 1.2em;
+        }
+
+        .card p {
+            margin: 5px 0;
+            font-size: 0.9em;
+            color: #202020;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card" id="card1"></div>
+        <div class="card" id="card2"></div>
+        <div class="card" id="card3"></div>
+        <div class="card" id="card4"></div>
+        <div class="card" id="card5"></div>
+        <div class="card" id="card6"></div>
+        <div class="card" id="card7"></div>
+        <div class="card" id="card8"></div>
+        <div class="card" id="card9"></div>
+        <div class="card" id="card10"></div>
+        <div class="card" id="card11"></div>
+        <div class="card" id="card12"></div>
+        <div class="card" id="card13"></div>
+        <div class="card" id="card14"></div>
+        <div class="card" id="card15"></div>
+        <div class="card" id="card16"></div>
+    </div>
+
+    <script>
+        const cardsData = [
+            { name: "Abarna. K", batch: "2017-2020", department: "B. Sc. Computer Science", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/7105514-2.jpg" },
+            { name: "Amala. R", batch: "2016-2019", department: "B. Sc. Computer Science", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/807263-3.jpg" },
+            { name: "Saraswathy. S", batch: "2013-2016", department: "B. Sc. Computer Science", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/454282-Untitled.jpg" },
+            { name: "Malavika. R", batch: "2017", department: "B. Com", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/6643008-19.12.23%20NEW%20COMMERCE%20GB%20MEETING%202023_page-0017%20(1).jpg" },
+            { name: "Priyanka. K", batch: "2016-2019", department: "B. Sc. Physics", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/2340967-16-19%20K.PRIYANKA%20(1).jpeg" },
+            { name: "Priyadharshini. K", batch: "2016", department: "B. Com", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/2154814-19.12.23%20NEW%20COMMERCE%20GB%20MEETING%202023_page-0018%20(1).jpg" },
+            { name: "Bhuvaneswari. P", batch: "2014-2017", department: "B. Com (CS)", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/9610566-BHUVANESWARI.jpeg" },
+            { name: "Sowbakkiyavathi. E.S", batch: "2012-2015", department: "B. Sc. Physics", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/7580153-12-15%20E.%20S%20.SOWBAKKIYAVATHI%20(1).jpg" },
+            { name: "Shanmugapriya. K", batch: "2011-2014", department: "B. Sc. Physics", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/7084606-11-14%20K.%20SHANMUGAPRIYA%20(1).jpg" },
+            { name: "Srilakshmi. V", batch: "2010-2013", department: "B. Sc. Physics", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/213191-10-13%20V.S%20RILAKSHMI%20(1).jpg" },
+            { name: "Precilla. C", batch: "2009-2012", department: "B. Sc. Physics", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/9137778-9-12%20C.%20PRECILLA%20(1).jpg" },
+            { name: "Shanthi. S", batch: "2009-2012", department: "B. Sc. Mathematics", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/5818176-WhatsApp%20Image%202024-07-15%20at%2011.34.42%20AM.jpeg" },
+            { name: "Yamuna. P", batch: "2008-2011", department: "B. Sc. Mathematics", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/1332646-WhatsApp%20Image%202024-07-15%20at%2012.06.15%20PM.jpeg" },
+            { name: "Joy Johnson. J", batch: "2007-2010", department: "B. Sc. Physics", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/695602-07-10%20J.JOY%20JOHNSON%20(1).jpg" },
+            { name: "Tharanya. S", batch: "2007-2010", department: "B. Sc. Mathematics", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/3892230-WhatsApp%20Image%202024-07-15%20at%2011.34.01%20AM.jpeg" },
+            { name: "Shankari. M", batch: "2005-2008", department: "B. Sc. Bio-Chemistry", image: "https://idhayapdy.ac.in/cms/web/upload/goldmedalist/2979509-Gold%20Medalists%202005-2008.jpg" }
+        ];
+
+        const container = document.querySelector('.container');
+
+        cardsData.forEach((data, index) => {
+            const card = document.getElementById(`card${index + 1}`);
+            card.innerHTML = `
+                <img src="${data.image}" alt="${data.name}">
+                <h3>${data.name}</h3>
+                <p>Batch: ${data.batch}</p>
+                <p>Department: ${data.department}</p>
+            `;
+        });
+    </script>
+</body>
+</html>

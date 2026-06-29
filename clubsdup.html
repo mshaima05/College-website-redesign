@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Life - Clubs</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif; 
+    margin: -50px; 
+    padding: 0;
+    color: white;
+}
+
+.container {
+    min-height: 100vh; /* Ensures it takes full height */
+    background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+        .sidebar {
+            width: 18%;
+            padding: 48px;
+            margin-left: -40px;
+            text-align: left;
+            margin-top:-30px;
+        }
+        .frame {
+            width: 69%;
+            padding: 20px;
+            margin-top:90px;
+            border-radius: 10px;
+            background: white;
+            color: black;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            overflow-y: auto;
+            max-height: 70vh;
+        }
+        .content-accordion {
+            background: #1f2833;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .sidebar-accordion {
+            background: #1f2833;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .content-accordion:hover {
+            background: #4cc3bb;
+        }
+        .sidebar-accordion:hover {
+            background: #4cc3bb;
+        }
+        .panel {
+            display: none;
+            padding: 10px;
+            text-align: left;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .panel-intro
+        .intro { background: #d6eaf8; }
+        .activities {
+    background: #d4edda; 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: space-between; /* Ensure space between images */
+    gap: 10px; 
+    display: none; /* Ensures it doesn't show until clicked */
+}
+
+.activity-img-container {
+    width: 48%; /* Ensure two images can fit in one row */
+    text-align: center;
+}
+
+.activity-img {
+    width: 90%; /* Make images take up 90% of the container width */
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.activity-desc {
+    font-size: 14px;
+    color: black;
+    margin-top: 5px;
+}
+h3{
+   font-size:30px; 
+}
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Stack sidebar on top */
+        height: auto;
+        padding: 75px;
+    }
+
+    .sidebar {
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .frame {
+        width: 100%;
+        margin-top: 20px;
+        max-height: none;
+        padding: 15px;
+    }
+
+    .activity-img-container {
+        width: 100%; /* Stack images in one column */
+    }
+
+    .activity-img {
+        width: 100%; /* Make images take full width */
+    }
+
+    .accordion {
+        font-size: 14px; /* Adjust font size for better fit */
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar" id="itemsList"></div>
+        <div class="frame" id="contentDisplay">Select a club to view details.</div>
+    </div>
+
+    <script>
+        const clubs = {
+    "Multimedia Club": {
+        intro: "The Multimedia Club is a dynamic and innovative platform where creativity meets technology. It is a space for students who are passionate about all forms of digital expression—including photography, videography, graphic design, animation, sound editing, and content creation. Our goal is to nurture talent, enhance technical skills, and encourage creative storytelling using multimedia tools and techniques. In the Multimedia Club, we work together on a variety of exciting projects such as short films, documentaries, digital posters, podcast production, event coverage, promotional videos, social media campaigns, and more. The club also plays a vital role in documenting college events and spreading awareness through creative content. We organize hands-on workshops, expert guest lectures, competitions, and collaborative sessions that help members explore software like Adobe Photoshop, Premiere Pro, After Effects, Canva, Audacity, and more. Whether you're a complete beginner or already experienced, the club provides opportunities to learn, grow, and showcase your talents. Join the Multimedia Club to unleash your creativity, learn real-world digital skills, and tell stories that inspire and inform. Together, let’s capture moments, create magic, and make an impact—one project at a time!",
+        activities: "The Department of Computer Applications, along with the Multimedia Club of Idhaya College of Arts and Science for Women, organized a special event titled Talent Hunt Fest 2025 on April 11, 2025.",
+        images: [
+            {src:"multi1.jpeg"},{src:"multi2.jpeg"}
+        ]
+    },
+    "Rotaract Club": {
+        intro: "The Rotaract Club is a vibrant community of socially responsible young individuals who believe in service above self. It is an international youth organization supported by Rotary International that empowers students and young professionals to take action on local and global issues, develop leadership and professional skills, and build lasting friendships through service and fellowship. At the core of our club is the belief that meaningful change starts with committed individuals who are ready to serve with compassion and integrity. As a Rotaractor, you become part of a global network dedicated to creating sustainable impact through service projects, humanitarian efforts, and community development. Our club engages in a variety of initiatives such as health camps, environmental drives, educational support programs, rural outreach, mental health awareness, blood donation camps, disaster relief efforts, and women empowerment campaigns. Beyond service, we provide members with opportunities to enhance leadership, communication, and organizational skills through interactive sessions, workshops, team-building activities, and professional networking events. We also collaborate with other Rotaract and Rotary Clubs at the district, national, and international levels—promoting unity, cultural exchange, and cross-border cooperation. Whether you want to lead change, grow as a responsible individual, or simply give back to society, the Rotaract Club is your platform. Join us to be a part of something bigger than yourself—serve society, connect with inspiring minds, and shape a brighter, more inclusive world through action, empathy, and leadership.",
+        activities: "Coding bootcamps, inter-college hackathons, and AI & web development training.",
+        images: [
+            {src: "coding.jpg", desc: "Students participating in a late-night hackathon."}
+        ]
+    },
+    "Collaborators Club": {
+        intro: "The Collaborators Club is a unique platform that brings together students from diverse backgrounds, talents, and disciplines to work as a team, share ideas, and build something greater together. Founded on the principles of teamwork, innovation, and mutual growth, the club promotes a culture of cooperation where every voice matters and creativity thrives through collaboration. Whether you're an artist, coder, speaker, designer, organizer, or writer—this club gives you the space to contribute your strengths and learn from others. Our goal is to encourage interdisciplinary projects, joint ventures, and co-curricular activities that not only benefit students academically and socially but also positively impact the institution and the wider community. We engage in collaborative projects such as event organization, social initiatives, digital campaigns, academic support groups, innovation challenges, and awareness programs. Through brainstorming sessions, team-building activities, leadership training, and mentorship opportunities, members develop essential life skills like communication, adaptability, decision-making, and problem-solving. The Collaborators Club is not just about group work—it's about growing together, building friendships, understanding different perspectives, and working towards shared goals with unity and respect. Join us to connect minds, combine skills, and create powerful outcomes through true collaboration and collective passion.",
+        activities: "Stage performances, inter-college drama competitions, and scriptwriting sessions.",
+        images: [
+            {src: "drama.jpg", desc: "A live stage performance by drama club members."}
+        ]
+    },
+    "Eco and Gardening Club": {
+        intro: "The Eco and Gardening Club is a green initiative driven by students who are passionate about environmental sustainability, nature conservation, and organic gardening. This club is a space where awareness meets action, empowering young minds to protect the planet through hands-on activities and eco-friendly practices. Our mission is to foster environmental consciousness in the campus community while promoting the joy and responsibility of nurturing nature. The club engages in a variety of impactful activities such as tree plantation drives, waste segregation and composting, plastic-free campaigns, herbal garden maintenance, clean-up initiatives, water conservation awareness, and green craft workshops. Through practical gardening sessions, members learn to grow their own plants, vegetables, and herbs, gaining knowledge about soil care, seasonal planting, and sustainable agriculture. We also organize seminars, eco-talks, nature walks, and collaborations with environmental NGOs to build a deeper understanding of ecological issues and global sustainability goals. Beyond improving the campus environment, the club cultivates a sense of care, patience, and responsibility in every member. Whether you are a nature lover, an aspiring environmentalist, or someone who simply wants to contribute to a greener tomorrow, this club welcomes you. Join the Eco and Gardening Club to grow with nature, protect the environment, and create a cleaner, greener, and healthier world—one plant at a time.",
+        activities: "Karaoke sessions, live performances, and musical composition workshops.",
+        images: [
+            {src: "music.jpg", desc: "Club members performing a musical piece at a college event."}
+        ]
+    },
+    "Cultural Club": {
+        intro: "The Cultural Club is the heart of creativity and tradition on campus, bringing together students who are passionate about music, dance, drama, literature, art, and cultural celebration. It serves as a vibrant platform where talents are discovered, nurtured, and showcased through a wide range of artistic and cultural activities. Rooted in the belief that culture connects people, the club aims to celebrate both diversity and unity by organizing events that represent the richness of various traditions and modern expressions. From organizing annual fests, talent shows, ethnic days, and intercollegiate competitions to celebrating national festivals and hosting art exhibitions, the Cultural Club ensures that the spirit of expression never fades. The club also plays a key role in representing the institution at external cultural events and building a strong image of student talent and enthusiasm. Through regular workshops, rehearsals, and creative sessions, members get opportunities to refine their skills, learn new art forms, and work collaboratively on stage and behind the scenes. Whether you're a performer, an organizer, or someone who simply enjoys cultural experiences, the club offers a welcoming space for all. Join the Cultural Club to celebrate creativity, embrace heritage, and contribute to a colorful and inclusive campus life through the magic of art and culture.",
+        activities: "Regular dance workshops, cultural festival performances, and choreography sessions.",
+        images: [
+            {src: "dance.jpg", desc: "Students showcasing their talent during a dance competition."}
+        ]
+    }
+};
+
+function showItems() {
+    let itemsList = document.getElementById("itemsList");
+    itemsList.innerHTML = "<h3>CLUBS</h3>";
+    Object.keys(clubs).forEach(item => {
+        let button = document.createElement("button");
+        button.innerText = item;
+        button.className = "sidebar-accordion"; // Updated class name
+        button.onclick = function() { showContent(item); };
+        itemsList.appendChild(button);
+    });
+}
+
+
+function showContent(item) {
+    let contentDisplay = document.getElementById("contentDisplay");
+    let club = clubs[item];
+
+    let imagesHtml = (club.images || []).map(img => 
+    `<div class="activity-img-container">
+        <img src="${img.src}" alt="Activity Image" class="activity-img">
+        
+    </div>`
+).join("");
+
+
+    // Clear only the content section, not the sidebar
+    contentDisplay.innerHTML = "";
+
+    contentDisplay.innerHTML = `
+        <h2>${item}</h2>
+        <button class="content-accordion">Introduction</button>
+        <div class="panel intro" style="display: none;">${club.intro}</div>
+        <button class="content-accordion">Activities</button>
+        <div class="panel activities" style="display: none;">
+            <p>${club.activities}</p>
+            ${imagesHtml}
+        </div>
+    `;
+    
+    setupContentAccordion();
+}
+
+
+
+
+
+
+
+
+
+
+function setupContentAccordion() {
+    let acc = document.getElementsByClassName("content-accordion");
+    for (let i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            let panel = this.nextElementSibling;
+            
+            if (panel.classList.contains("activities")) {
+                panel.style.display = panel.style.display === "flex" ? "none" : "flex"; 
+            } else {
+                panel.style.display = panel.style.display === "block" ? "none" : "block";
+            }
+        });
+    }
+}
+
+
+        showItems();
+    </script>
+</body>
+</html>

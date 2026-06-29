@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Procedure</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: slideIn 1s ease-in-out;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833); /* Changed to dark blue */
+            color: #fff;
+            padding: 15px 0;
+            border-radius: 8px 8px 0 0;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .content {
+            padding: 20px;
+            animation: fadeInUp 1.5s ease-in-out;
+        }
+
+        .content ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        .content li {
+            margin: 10px 0;
+            padding: 15px;
+            background: #e0f7fa; 
+            border-radius: 5px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            opacity: 0;
+            animation: fadeInList 0.8s ease-in-out forwards;
+        }
+
+        .content li:nth-child(even) {
+            animation-delay: 0.4s;
+        }
+
+        .content li:nth-child(odd) {
+            animation-delay: 0.2s;
+        }
+
+        .content li::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(45deg, #4cc3bb, #1f2833); 
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .content li span {
+            flex: 1;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #005f99; 
+            color: white;
+            padding: 10px 0;
+            margin-top: 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .footer-text {
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .content li {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 18px;
+            }
+
+            .content li {
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInList {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Admission Procedure</h1>
+        </div>
+        <div class="content">
+            <ul id="procedure-list">
+                <li><span><strong>1.</strong> Admission is purely merit-based as per Pondicherry University norms with special reservations for marginalized categories.</span></li>
+                <li><span><strong>2.</strong> Processing of admission for undergraduate programs will begin after the declaration of higher secondary examination results.</span></li>
+                <li><span><strong>3.</strong> On declaration of results, applicants must submit a hard copy of the application form with necessary documents.</span></li>
+                <li><span><strong>4.</strong> A limited number of hostel seats are available. Hostel application forms must be submitted along with the college application form.</span></li>
+                <li><span><strong>5.</strong> Provisional selection will be communicated via mail or phone, requiring candidates to attend interviews.</span></li>
+                <li><span><strong>6.</strong> Selected candidates must pay the prescribed fees by cash at the college office.</span></li>
+                <li><span><strong>7.</strong> Admission will close once seats are filled.</span></li>
+                <li><span><strong>8.</strong> The admission committee's decision is final on all matters concerning admission.</span></li>
+                <li><span><strong>9.</strong> No changes to the choice of course are allowed after admission.</span></li>
+            </ul>
+        </div>
+    </div>
+    
+</body>
+</html>

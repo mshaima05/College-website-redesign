@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Life - Clubs</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif; 
+    margin: -50px; 
+    padding: 0;
+    color: white;
+}
+
+.container {
+    min-height: 100vh; /* Ensures it takes full height */
+    background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+        .sidebar {
+            width: 18%;
+            padding: 48px;
+            margin-left: -40px;
+            text-align: left;
+            margin-top:-30px;
+        }
+        .frame {
+            width: 69%;
+            padding: 20px;
+            margin-top:90px;
+            border-radius: 10px;
+            background: white;
+            color: black;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            overflow-y: auto;
+            max-height: 70vh;
+        }
+        .content-accordion {
+            background: #1f2833;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .sidebar-accordion {
+            background: #1f2833;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .content-accordion:hover {
+            background: #4cc3bb;
+        }
+        .sidebar-accordion:hover {
+            background: #4cc3bb;
+        }
+        .panel {
+            display: none;
+            padding: 10px;
+            text-align: left;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .panel-intro
+        .intro { background: #d6eaf8; }
+        .activities {
+    background: #d4edda; 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: space-between; /* Ensure space between images */
+    gap: 10px; 
+    display: none; /* Ensures it doesn't show until clicked */
+}
+
+.activity-img-container {
+    width: 48%; /* Ensure two images can fit in one row */
+    text-align: center;
+}
+
+.activity-img {
+    width: 90%; /* Make images take up 90% of the container width */
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.activity-desc {
+    font-size: 14px;
+    color: black;
+    margin-top: 5px;
+}
+
+
+h3{
+   font-size:30px; 
+}
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Stack sidebar on top */
+        height: auto;
+        padding: 75px;
+    }
+
+    .sidebar {
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .frame {
+        width: 100%;
+        margin-top: 20px;
+        max-height: none;
+        padding: 15px;
+    }
+
+    .activity-img-container {
+        width: 100%; /* Stack images in one column */
+    }
+
+    .activity-img {
+        width: 100%; /* Make images take full width */
+    }
+
+    .accordion {
+        font-size: 14px; /* Adjust font size for better fit */
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar" id="itemsList"></div>
+        <div class="frame" id="contentDisplay">Select a hub to view details.</div>
+    </div>
+
+    <script>
+        const clubs = {
+    "Harmony Hub": {
+        intro: "Harmony Hub is a vibrant community dedicated to promoting creativity, collaboration, and cultural exchange through a blend of art, music, dance, and various forms of artistic expression. Designed as a space for students to come together, the hub fosters an inclusive environment where talents are nurtured, and diverse ideas are celebrated. Whether you’re interested in music, performing arts, visual arts, literature, or creative writing, Harmony Hub is a place to express your passions and connect with like-minded individuals. Our activities include collaborative performances, art exhibitions, workshops, open-mic sessions, film screenings, and cultural events that celebrate both traditional and contemporary expressions. The hub also serves as a platform for cross-disciplinary projects that encourage teamwork and inspire innovation. Through a combination of informal gatherings, expert talks, and hands-on creative sessions, members are encouraged to expand their horizons and explore new forms of expression. At Harmony Hub, we believe that creativity is a universal language that connects people across boundaries. Join us to celebrate art, build connections, and create a harmonious atmosphere where everyone’s voice can be heard and appreciated. Let’s come together to create, share, and inspire in a space where every form of creativity finds its rhythm.",
+        activities: "Photo walks, contests, expert sessions, and real-world photography projects.",
+        images: [
+            {src: "https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231005022309/6032622-4WhatsApp%20Image%202023-09-29%20at%2014.11.08.jpeg", desc: "Students capturing moments during a photo walk."}
+        ]
+    },
+    "Knowledge Hub": {
+        intro: "The Knowledge Hub is a dynamic space dedicated to the exchange of ideas, academic exploration, and intellectual growth. It serves as a collaborative environment where students, faculty, and experts come together to engage in discussions, share knowledge, and foster a culture of continuous learning. The hub provides a wealth of resources, including access to books, journals, research papers, and interactive learning tools that support both academic and personal development. We organize workshops, seminars, guest lectures, book clubs, study groups, and interdisciplinary events that promote critical thinking, creativity, and innovation. Whether you're looking to deepen your understanding of a specific subject, explore new fields of knowledge, or simply engage in thought-provoking discussions, the Knowledge Hub is the place to fuel your curiosity and expand your intellectual horizons. Beyond just academics, the hub encourages collaborative problem-solving, career development, and the application of theoretical knowledge in real-world scenarios. Join us to explore new ideas, sharpen your skills, and contribute to a community of learners who are passionate about growth, knowledge, and discovery. Together, let's build a future where knowledge knows no boundaries.",
+        activities: "Quiz Competition: Battle of Brains - Organized by the Knowledge Hub Associated with Department of Computer Science in Collaboration with Tiny Drops on 24th April 2025. The quiz competition was graced by the esteemed presence of Mr. Muthukumaran, Founder and Editor of Tiny Drops.",
+        images: [
+            {src: "knowledge1.jpeg"},{src: "knowledge2.jpeg"}
+        ]
+    },
+    "Innovation Hub": {
+        intro: "The Innovation Hub is a cutting-edge space designed to foster creativity, experimentation, and collaboration among students, entrepreneurs, and professionals. It serves as a launchpad for groundbreaking ideas and provides the resources, mentorship, and technology needed to turn concepts into reality. The hub encourages a culture of innovation by offering a dynamic environment where individuals can engage in problem-solving, design thinking, and interdisciplinary collaboration. With access to state-of-the-art tools, workshops, and expert guidance, members can bring their ideas to life through prototyping, software development, and product design. The Innovation Hub hosts hackathons, start-up incubators, research initiatives, and cross-functional projects that bridge the gap between theoretical knowledge and practical application. Whether you're interested in technology, business, sustainability, or the arts, the Innovation Hub supports diverse fields of innovation and empowers you to develop and refine your ideas. Join us to think beyond boundaries, push creative limits, and collaborate with like-minded innovators to shape the future of technology and society. Together, let’s transform ideas into impactful solutions and make a lasting difference.",
+        activities: "he Department of Commerce, in collaboration with the Innovation Hub, celebrated World Innovation and Creativity Day on April 21, 2025, at the AV Room. Dr. M Jayekumar, Dean of Placements & Professor at Manakula Vinayagar Institute of Technology, Puducherry. The day featured competitions like Essay Writing, Case Scenarios, Poster Presentation, and Art from Waste, followed by a Secretary's address and prize distribution.",
+        images: [
+        {src: "inn1.jpeg"},{src: "inn2.jpeg"}
+        ]
+    },
+    "Human and Legal Rights Hub": {
+        intro: "The Human and Legal Rights Hub is a dedicated space that aims to promote awareness, advocacy, and education around human rights, legal justice, and social equity. It serves as a platform for students, professionals, and activists to explore, discuss, and work towards upholding the fundamental rights and freedoms of individuals, both locally and globally. The hub provides a range of activities, including seminars, workshops, awareness campaigns, legal consultations, and collaborative projects focused on human rights issues such as freedom of speech, gender equality, racial justice, refugee rights, and labor laws. Through expert talks, panel discussions, and partnerships with NGOs and legal organizations, the hub fosters an environment where individuals can learn about legal systems, social justice, and the impact of laws on human rights. The Human and Legal Rights Hub is also committed to promoting legal literacy and empowering students to become advocates for justice and change. Whether you’re interested in pursuing a career in law, working with human rights organizations, or simply passionate about social justice, this hub provides a space for you to learn, engage, and take action. Join us to educate yourself, raise awareness, and fight for justice in a world where every voice and every right matters.",
+        activities: "The Department of Corporate Secretaryship in collaboration with Human and Legal Rights Club organized a seminar based Insights on Intellectual Property Rights. Mrs.M.Anuradha, Advocate, Puducherry court and External member ICC Ravikumar distilleries was the Chief guest for the session",
+        images: [
+            {src: "human1.jpeg"},{src: "human2.jpeg"}
+        ]
+    },
+    "Achievers Hub": {
+        intro: "The Achievers Hub is a dynamic space dedicated to empowering individuals to reach their full potential, celebrate success, and strive for excellence in all aspects of life. It’s a community where ambition meets action, where students, professionals, and leaders come together to share their achievements, inspire one another, and set new goals. The hub offers a variety of resources and opportunities, including leadership training, skill-building workshops, motivational talks, and mentorship programs. We focus on developing personal growth, productivity, and resilience, encouraging members to push beyond limits and embrace challenges as opportunities for growth. Through networking events, peer learning, and success stories, the Achievers Hub fosters a culture of excellence and perseverance. Whether you’re looking to advance your career, excel in academics, or make an impact in your community, this hub provides the support and platform to turn your goals into reality. Join us to celebrate your achievements, learn from inspiring individuals, and unlock your potential in a space designed to propel you toward success.",
+        activities: "Regular dance workshops, cultural festival performances, and choreography sessions.",
+        images: [
+            {src: "dance.jpg", desc: "Students showcasing their talent during a dance competition."}
+        ]
+    },
+    "Entrepreneur Hub": {
+        intro: "The Entrepreneur Hub is a vibrant and innovative platform designed to foster the entrepreneurial spirit, creativity, and business acumen among students, aspiring entrepreneurs, and innovators. This hub serves as a collaborative space where individuals can transform their ideas into impactful businesses, gain valuable insights from industry experts, and connect with like-minded individuals who share a passion for entrepreneurship. The Entrepreneur Hub provides access to essential resources such as business workshops, startup mentoring, networking events, and pitch competitions, all aimed at helping members build and scale their ventures. Through hands-on learning experiences, the hub empowers students to navigate the complexities of entrepreneurship, from idea generation and market research to funding strategies and product development. Whether you're a budding entrepreneur or someone interested in innovation and business management, the hub offers the support, tools, and community to turn your vision into reality. Join us to ignite your entrepreneurial journey, learn from industry leaders, and shape the future of business through creativity, collaboration, and action.",
+        activities: "On 03.04.2025 The Entrepreneur Hub organized a workshop on organic cosmetics, highlighting the benefits of natural skincare. Resource person Indhumathi from Mathi Organic Cosmetics conducted a live demonstration on preparing Aloe Vera face gel, explaining its healing and moisturizing properties. The interactive session engaged students, enhancing their understanding of organic beauty products. The workshop successfully promoted sustainable skincare awareness, concluding with appreciation for the organizers and resource person.",
+        images: [
+            {src: "ent1.jpeg"},{src: "ent2.jpeg"}
+        ]
+    }
+};
+
+function showItems() {
+    let itemsList = document.getElementById("itemsList");
+    itemsList.innerHTML = "<h3>HUBS</h3>";
+    Object.keys(clubs).forEach(item => {
+        let button = document.createElement("button");
+        button.innerText = item;
+        button.className = "sidebar-accordion"; // Updated class name
+        button.onclick = function() { showContent(item); };
+        itemsList.appendChild(button);
+    });
+}
+
+
+function showContent(item) {
+    let contentDisplay = document.getElementById("contentDisplay");
+    let club = clubs[item];
+
+    let imagesHtml = (club.images || []).map(img => 
+    `<div class="activity-img-container">
+        <img src="${img.src}" alt="Activity Image" class="activity-img">
+        
+    </div>`
+).join("");
+
+
+    // Clear only the content section, not the sidebar
+    contentDisplay.innerHTML = "";
+
+    contentDisplay.innerHTML = `
+        <h2>${item}</h2>
+        <button class="content-accordion">Introduction</button>
+        <div class="panel intro" style="display: none;">${club.intro}</div>
+        <button class="content-accordion">Activities</button>
+        <div class="panel activities" style="display: none;">
+            <p>${club.activities}</p>
+            ${imagesHtml}
+        </div>
+    `;
+    
+    setupContentAccordion();
+}
+
+
+
+
+
+
+function setupContentAccordion() {
+    let acc = document.getElementsByClassName("content-accordion");
+    for (let i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            let panel = this.nextElementSibling;
+            
+            if (panel.classList.contains("activities")) {
+                panel.style.display = panel.style.display === "flex" ? "none" : "flex"; 
+            } else {
+                panel.style.display = panel.style.display === "block" ? "none" : "block";
+            }
+        });
+    }
+}
+
+
+        showItems();
+    </script>
+</body>
+</html>

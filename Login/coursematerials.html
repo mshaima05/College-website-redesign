@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Materials</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1f2833;
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            color: white;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .content {
+            padding: 40px;
+        }
+        select, table {
+            margin: 20px auto;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #66fcf1;
+            background-color: #0b0c10;
+            color: white;
+            font-size: 16px;
+        }
+        option {
+            background-color: #1f2833;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #66fcf1;
+        }
+        th {
+            background-color: #66fcf1;
+            color: #1f2833;
+        }
+        td {
+            background-color: #0b0c10;
+        }
+        a {
+            color: #66fcf1;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid #66fcf1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        a:hover {
+            background-color: #66fcf1;
+            color: #1f2833;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Course Materials</h1>
+    </header>
+    <div class="content">
+        <label for="semesterSelect">Select Semester:</label>
+        <select id="semesterSelect" onchange="showMaterials()">
+            <option value="">--Select--</option>
+            <option value="Semester 1">Semester 1</option>
+            <option value="Semester 2">Semester 2</option>
+            <option value="Semester 3">Semester 3</option>
+            <option value="Semester 4">Semester 4</option>
+            <option value="Semester 5">Semester 5</option>
+            <option value="Semester 6">Semester 6</option>
+            <option value="Semester 7">Semester 7</option>
+            <option value="Semester 8">Semester 8</option>
+        </select>
+        <table id="materialsTable"></table>
+        <a href="studashboard.html">Back to Dashboard</a>
+    </div>
+    <script>
+        function showMaterials() {
+            const semester = document.getElementById('semesterSelect').value;
+            const materialsTable = document.getElementById('materialsTable');
+            const materials = {
+                'Semester 1': [['Maths', 'maths.pdf'], ['English', 'english.pdf'], ['Physics', 'physics.pdf']],
+                'Semester 2': [['C Programming', 'cprogramming.pdf'], ['Java', 'java.pdf'], ['Data Structures', 'datastructures.pdf']],
+                'Semester 3': [['PHP', 'php.pdf'], ['Networking', 'networking.pdf'], ['Security', 'security.pdf']]
+            };
+            let rows = '';
+            if (semester && materials[semester]) {
+                rows = `<tr><th>Subject</th><th>Download</th></tr>`;
+                materials[semester].forEach(material => {
+                    rows += `<tr><td>${material[0]}</td><td><a href="${material[1]}" download>Download</a></td></tr>`;
+                });
+                materialsTable.innerHTML = rows;
+            } else {
+                materialsTable.innerHTML = '';
+            }
+        }
+    </script>
+</body>
+</html>

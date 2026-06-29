@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Profile</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #eef2f3;
+            color: black;
+        }
+        .profile-wrapper {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: auto;
+        }
+        .profile {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 2px solid #ddd;
+        }
+        .profile img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #4cc3bb;
+            margin-right: 20px;
+        }
+        .profile-details h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+        .profile-details p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #4cc3bb;
+        }
+        @media (max-width: 768px) {
+            .profile {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 20px 0;
+            }
+            .profile img {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-wrapper">
+        <div class="profile">
+            <img src="https://idhayapdy.ac.in/cms/web/user/staff/VIMALA%20VINNARASI%20-9525747-vimala.jpg" alt="Faculty Image">
+            <div class="profile-details">
+                <h2>Dr. John Doe</h2>
+                <p><strong>Degree:</strong> <span class="highlight">Ph.D. in Computer Science</span></p>
+                <p><strong>Days Worked:</strong> <span id="daysWorked1" class="highlight"></span></p>
+            </div>
+        </div>
+        <div class="profile">
+            <img src="faculty2.jpg" alt="Faculty Image">
+            <div class="profile-details">
+                <h2>Dr. Jane Smith</h2>
+                <p><strong>Degree:</strong> <span class="highlight">Ph.D. in Mathematics</span></p>
+                <p><strong>Days Worked:</strong> <span id="daysWorked2" class="highlight"></span></p>
+            </div>
+        </div>
+        <div class="profile">
+            <img src="faculty3.jpg" alt="Faculty Image">
+            <div class="profile-details">
+                <h2>Dr. Alan Brown</h2>
+                <p><strong>Degree:</strong> <span class="highlight">Ph.D. in Physics</span></p>
+                <p><strong>Days Worked:</strong> <span id="daysWorked3" class="highlight"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateDaysWorked(startDate) {
+            let start = new Date(startDate);
+            let today = new Date();
+            let timeDiff = today - start;
+            return Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+        }
+        
+        document.getElementById("daysWorked1").innerText = calculateDaysWorked("2020-01-15");
+        document.getElementById("daysWorked2").innerText = calculateDaysWorked("2018-06-20");
+        document.getElementById("daysWorked3").innerText = calculateDaysWorked("2015-09-10");
+    </script>
+</body>
+</html>

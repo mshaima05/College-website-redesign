@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratories</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1f2833, #4cc3bb);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+            background: rgba(31, 40, 51, 0.95);
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .tab-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            background: #4cc3bb;
+            color: #1f2833;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .tab:hover {
+            background: #388e8e;
+        }
+
+        .content {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .active-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            color: black;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #1f2833;
+        }
+
+        .card-text {
+            font-size: 16px;
+            opacity: 0.9;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .tab-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Our Laboratories</h1>
+        <div class="tab-container">
+            <div class="tab" onclick="showContent('cs-lab')">Computer Science</div>
+            <div class="tab" onclick="showContent('chemistry-lab')">Bio-Chemistry</div>
+            <div class="tab" onclick="showContent('physics-lab')">Physics</div>
+            <div class="tab" onclick="showContent('electronics-lab')">Electronics</div>
+        </div>
+
+        <div id="cs-lab" class="content active-content">
+            <div class="card">
+                <img src="https://idhayapdy.ac.in/media/images/labs/computerscience/1.jpg" alt="Computer Science Lab">
+                <h3 class="card-title">Computer Science Lab</h3>
+                <p class="card-text">Equipped with high-end computers and software for AI, cybersecurity, and programming research.</p>
+            </div>
+        </div>
+
+        <div id="chemistry-lab" class="content">
+            <div class="card">
+                <img src="https://idhayapdy.ac.in/media/images/labs/biochemistry/2.jpg" alt="Bio-Chemistry Lab">
+                <h3 class="card-title">Bio-Chemistry Lab</h3>
+                <p class="card-text">State-of-the-art laboratory for conducting experiments in organic, inorganic, and analytical chemistry.</p>
+            </div>
+        </div>
+
+        <div id="physics-lab" class="content">
+            <div class="card">
+                <img src="https://idhayapdy.ac.in/media/images/labs/physics/2.jpg" alt="Physics Lab">
+                <h3 class="card-title">Physics Lab</h3>
+                <p class="card-text">Well-equipped with instruments for optics, electromagnetism, and quantum mechanics experiments.</p>
+            </div>
+        </div>
+
+        <div id="electronics-lab" class="content">
+            <div class="card">
+                <img src="https://content.jdmagicbox.com/comp/pondicherry/y6/0413px413.x413.120529160146.j4y6/catalogue/idhaya-college-of-arts-and-science-for-women-lawspet-pondicherry-pondicherry-colleges-ytlyvp.jpg" alt="Electronics Lab">
+                <h3 class="card-title">Electronics Lab</h3>
+                <p class="card-text">Advanced tools for circuit design, embedded systems, and IoT development.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showContent(section) {
+            document.querySelectorAll('.content').forEach(content => {
+                content.classList.remove('active-content');
+            });
+            document.getElementById(section).classList.add('active-content');
+        }
+    </script>
+</body>
+</html>

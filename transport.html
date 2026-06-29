@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Facility</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: #fff;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #1f2833;
+            text-transform: uppercase;
+        }
+
+        .facility-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .facility-card {
+            background: linear-gradient(135deg, #e3fdfd, #cbf1f5);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .facility-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .facility-card:hover .facility-image {
+            transform: scale(1.05);
+        }
+
+        .facility-details {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .facility-details h2 {
+            font-size: 1.8rem;
+            color: #1f2833;
+            margin-bottom: 10px;
+        }
+
+        .facility-details p {
+            font-size: 1rem;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Transport Facility</h1>
+        <div class="facility-section">
+            <div class="facility-card">
+                <img src="https://idhayapdy.ac.in/media/images/transport/1.jpg" alt="College Buses" class="facility-image">
+                <div class="facility-details">
+                    <h2>Reliable Transportation</h2>
+                    <p>Our college operates a fleet of <strong>7 well-maintained buses</strong>, ensuring safe and comfortable travel for students.</p>
+                </div>
+            </div>
+            <div class="facility-card">
+                <img src="https://idhayapdy.ac.in/media/images/transport/2.jpg" alt="Route Coverage" class="facility-image">
+                <div class="facility-details">
+                    <h2>Extensive Route Coverage</h2>
+                    <p>The buses cover major routes, providing easy access from different parts of the city and nearby areas.</p>
+                </div>
+            </div>
+            <div class="facility-card">
+                <img src="https://idhayapdy.ac.in/media/images/transport/3.jpg" alt="Timely Service" class="facility-image">
+                <div class="facility-details">
+                    <h2>Punctual & Affordable</h2>
+                    <p>Regular and punctual bus schedules ensure students reach campus on time with an affordable transportation service.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

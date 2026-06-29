@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+      font-family: 'Times New Roman', serif;
+      color: white;
+      text-align: center;
+    }
+    .container {
+      margin-top: 50px;
+    }
+    .carousel-item img {
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .carousel-caption {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    h2 {
+      font-family: Georgia, serif;
+      margin-bottom: 20px;
+    }
+    .quote {
+      font-style: italic;
+      color: #f8f9fa;
+    }
+    .features-section {
+      text-align: left;
+      margin-top: 40px;
+    }
+    .feature {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .feature h5 {
+      color: #f0e68c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>LIBRARY</h2>
+    <p class="quote">“A library is not a luxury but one of the necessities of life.”</p>
+
+    <!-- Minimal Carousel -->
+    <div id="libraryCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://idhayapdy.ac.in/media/images/library/3.jpg" class="d-block w-100" alt="Library Image 1">
+          <div class="carousel-caption">
+            <h5>Welcome to Our Library</h5>
+            <p>Explore resources for lifelong learning.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="library2.jpg" class="d-block w-100" alt="Library Image 2">
+          <div class="carousel-caption">
+            <h5>Quiet & Comfortable</h5>
+            <p>Study zones for focused academic work.</p>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#libraryCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#libraryCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+    <!-- Detailed Content Section -->
+    <div class="features-section">
+      <div class="feature">
+        <h5>📚 Extensive Book Collection</h5>
+        <p>The library houses thousands of academic, fiction, non-fiction, and reference books, catering to a wide range of disciplines and interests.</p>
+      </div>
+      <div class="feature">
+        <h5>💻 Digital Resources</h5>
+        <p>Students and faculty have access to online databases, e-journals, digital catalogs, and institutional repositories for enhanced research.</p>
+      </div>
+      <div class="feature">
+        <h5>🧘 Quiet Study Zones</h5>
+        <p>Multiple silent zones and reading halls provide a calm and inspiring environment for study, research, and self-paced learning.</p>
+      </div>
+      <div class="feature">
+        <h5>🌐 Internet & Computer Access</h5>
+        <p>Dedicated computer terminals with high-speed internet ensure uninterrupted access to online content and academic platforms.</p>
+      </div>
+      <div class="feature">
+        <h5>📖 Library Automation</h5>
+        <p>Fully automated system using barcodes and RFID makes issuing and returning books seamless and efficient.</p>
+      </div>
+      <div class="feature">
+        <h5>📰 Newspapers & Periodicals</h5>
+        <p>Keep up with current affairs through a curated collection of newspapers, magazines, and newsletters in regional and international languages.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

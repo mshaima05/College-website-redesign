@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipping Animated Cards with Auto-Slide</title>
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <style>
+        
+
+        .eventcard body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .swiper {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .swiper-slide {
+            display: flex;
+            justify-content: center;
+            perspective: 1000px; /* For 3D flip effect */
+        }
+
+        .card {
+            width: 300px;
+            height: 400px;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            animation: flip 4s infinite; /* Continuous flip animation */
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+        }
+
+        .card:hover .card-inner {
+            transform: rotateY(180deg); /* Flip on hover */
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+        }
+
+        .card-front {
+            background: #fff;
+        }
+
+        .card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-back {
+            background: #6c63ff;
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card-back .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-back .card-description {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .card-back .card-date {
+            font-size: 0.9rem;
+            background: #fff;
+            color: #6c63ff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: #6c63ff;
+        }
+
+        .swiper-pagination-bullet-active {
+            background-color: #6c63ff;
+        }
+    </style>
+</head>
+<body class="eventcard">
+    <!-- Swiper Slider -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            <!-- Card 1 -->
+            <div class="swiper-slide">
+                <div class="card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="https://via.placeholder.com/300x400" alt="Event Image">
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-title">International Seminar</h3>
+                            <p class="card-description">Seminar on Arts, Media, and Communication hosted by SMC.</p>
+                            <p class="card-date">NOV 18, 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="swiper-slide">
+                <div class="card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="https://via.placeholder.com/300x400" alt="Event Image">
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-title">World Space Week</h3>
+                            <p class="card-description">World Space Week Celebration at Chennai, Tamil Nadu, India.</p>
+                            <p class="card-date">OCT 09, 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="swiper-slide">
+                <div class="card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="https://via.placeholder.com/300x400" alt="Event Image">
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-title">ITR Filing Workshop</h3>
+                            <p class="card-description">Learn how to file your ITR efficiently.</p>
+                            <p class="card-date">OCT 07, 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="swiper-slide">
+                <div class="card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="https://via.placeholder.com/300x400" alt="Event Image">
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-title">PhD Opportunities</h3>
+                            <p class="card-description">Explore PhD programs and research sessions.</p>
+                            <p class="card-date">SEP 26, 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Add Navigation -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <!-- Add Pagination -->
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper('.swiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                },
+            },
+        });
+    </script>
+</body>
+</html>

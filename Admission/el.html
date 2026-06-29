@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eligibility Criteria</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        h7 {
+            text-align: center;
+            color: #003d99;
+            margin-bottom: 30px;
+            border: 2px solid #0056b3;
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: #e6f2ff;
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-size: 1.8rem;
+        }
+
+        h8{
+            text-align: left;
+            color: #0056b3;
+            margin-top: 40px;
+            border-left: 5px solid #003d99;
+            padding-left: 10px;
+            background: #e6f2ff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .table th, .table td {
+            border: 1px solid #d1e7fd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .table th {
+            background:linear-gradient(45deg, #4cc3bb, #1f2833);
+            color: #ffffff;
+        }
+
+        .table tr:nth-child(even) {
+            background-color: #f7fbff;
+        }
+
+        .table tr:hover {
+            background-color: #e3f2fd;
+            transition: background-color 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .table, .table thead, .table tbody, .table th, .table td, .table tr {
+                display: block;
+            }
+
+            .table tr {
+                margin-bottom: 15px;
+            }
+
+            .table td {
+                text-align: right;
+                padding-left: 50%;
+                position: relative;
+            }
+
+            .table td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 45%;
+                padding-left: 15px;
+                font-weight: bold;
+                text-align: left;
+            }
+
+            .table th {
+                display: none;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Eligibility Criteria</h1>
+
+        <h2>Undergraduate Programme</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Degree</th>
+                    <th>Programme</th>
+                    <th>Eligibility Criteria</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="S.No">1</td>
+                    <td data-label="Degree">B.Sc.</td>
+                    <td data-label="Programme">Mathematics</td>
+                    <td data-label="Eligibility Criteria">12th pass with only mathematics with minimum 50% of marks.</td>
+                </tr>
+                <tr>
+                    <td data-label="S.No">2</td>
+                    <td data-label="Degree">B.Sc.</td>
+                    <td data-label="Programme">Physics</td>
+                    <td data-label="Eligibility Criteria">12th pass with only mathematics, physics and chemistry.</td>
+                </tr>
+                <tr>
+                    <td data-label="S.No">3</td>
+                    <td data-label="Degree">B.Com</td>
+                    <td data-label="Programme">Corporate Secretaryship</td>
+                    <td data-label="Eligibility Criteria">12th pass with commerce/accountancy with minimum 50% of marks. Diploma in commerce/diploma in modern office practice (3 years course).</td>
+                </tr>
+                <tr>
+                    <td data-label="S.No">4</td>
+                    <td data-label="Degree">B.Sc.</td>
+                    <td data-label="Programme">Bio-Chemistry</td>
+                    <td data-label="Eligibility Criteria">12th pass with mathematics, physics, chemistry, botany, zoology and biology with minimum 50% of marks.</td>
+                </tr>
+                <tr>
+                    <td data-label="S.No">5</td>
+                    <td data-label="Degree">B.Sc.</td>
+                    <td data-label="Programme">Computer Science</td>
+                    <td data-label="Eligibility Criteria">12th pass with only mathematics, business mathematics, computer science, computer applications with minimum 50% of marks. Diploma in computer science/computer technology/information technology/computer application in first class (10+3 years of study).</td>
+                </tr>
+                <tr>
+                    <td data-label="S.No">6</td>
+                    <td data-label="Degree">B.Com</td>
+                    <td data-label="Programme">General</td>
+                    <td data-label="Eligibility Criteria">12th pass with commerce/accountancy with minimum 50% of marks. Diploma in commerce/diploma in modern office practice (3 years course).</td>
+                </tr>
+                <tr>
+                    <td data-label="S.No">7</td>
+                    <td data-label="Degree">B.A.</td>
+                    <td data-label="Programme">English Literature</td>
+                    <td data-label="Eligibility Criteria">12th pass with English with minimum 50% of marks.</td>
+                </tr>
+                <tr>
+                    <td data-label="S.No">8</td>
+                    <td data-label="Degree">B.C.A</td>
+                    <td data-label="Programme">B.C.A</td>
+                    <td data-label="Eligibility Criteria">12th pass with only mathematics, business mathematics, computer science, computer applications with minimum 50% of marks.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Postgraduate Programme</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Degree</th>
+                    <th>Programme</th>
+                    <th>Eligibility Criteria</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="S.No">1</td>
+                    <td data-label="Degree">M.A.</td>
+                    <td data-label="Programme">English</td>
+                    <td data-label="Eligibility Criteria">B.A. English with minimum 50% of marks.</td>
+                </tr>
+                <tr>
+                    <td data-label="S.No">2</td>
+                    <td data-label="Degree">M.Com</td>
+                    <td data-label="Programme">Commerce</td>
+                    <td data-label="Eligibility Criteria">B.Com (Corporate Secretaryship)/B.Com (Foreign Trade), B.Com (Co-operative), B.Com (Vocational), any other B.Com stream having other specializations with minimum 50% of marks.</td>
+                </tr>
+                <tr>
+                    <td data-label="S.No">3</td>
+                    <td data-label="Degree">M.Sc.</td>
+                    <td data-label="Programme">Mathematics</td>
+                    <td data-label="Eligibility Criteria">B.Sc. Mathematics with minimum 55% of marks.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

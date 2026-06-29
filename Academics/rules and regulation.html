@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rules and Regulations</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #f4f8fc;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        
+        header {
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #d9f1ff;
+        }
+
+        
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            
+            display: inline-block;
+        }
+
+        .rules {
+            list-style: none;
+            padding: 0;
+            counter-reset: rule-counter;
+        }
+
+        .rules li {
+            display: flex;
+            align-items: flex-start;
+            background: #f9f9f9;
+            border-left: 5px solid #4cc3bb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.4s ease-in;
+        }
+
+        .rules li::before {
+            counter-increment: rule-counter;
+            content: counter(rule-counter) ".";
+            font-size: 1.4rem;
+            font-weight: bold;
+            color:#1f2833;
+            margin-right: 15px;
+        }
+
+        .rules p {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        
+        footer {
+            text-align: center;
+            background-color: #004080;
+            color: white;
+            padding: 15px 0;
+            margin-top: 20px;
+            border-top: 4px solid #0070c0;
+        }
+
+        footer p {
+            font-size: 1rem;
+        }
+
+        footer a {
+            color: #d9f1ff;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+    
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Rules and Regulations</h1>
+        <p>Guidelines for Students</p>
+    </header>
+    <main>
+        <h2>College Regulations</h2>
+        <ol class="rules">
+            <li><p>Admission for all the courses will be closed on filling up of the seats.</p></li>
+            <li><p>Students should abide by the rules and regulations of the college.</p></li>
+            <li><p>Students should not indulge in any activity that violates the unity and harmony of the colleges.</p></li>
+            <li><p>Students should not cause damage to the property of the colleges.</p></li>
+            <li><p>The Colleges and Hostel will never entertain politics and stand equal for all groups.</p></li>
+            <li><p>Maintenance of strict discipline, silence, and cleanliness is a prime duty of every student.</p></li>
+            <li><p>Students must obtain prior permission from the management to leave the college campus during college hours. Vehicles must be parked orderly only in the allotted place.</p></li>
+            <li><p>Students should compulsorily attend all the class tests, including Mid-Semester and Model Examinations. Those who fail to attend the exam must pay a fine.</p></li>
+            <li><p>Students are prohibited from bringing entertaining devices such as mobile phones, iPods, tape recorders, cameras, etc., into the college and hostel premises. If they are caught with the above-mentioned gadgets, they will be confiscated, and they will be suspended.</p></li>
+            <li><p>Students must wear their identity card and bring the Academic Planner daily.</p></li>
+            <li><p>Students must follow the dress code. Dresses with low necklines, sleeveless, tight-fitting salwars, short kurtas, leggings, and jeans are strictly prohibited.</p></li>
+            <li><p>Students should compulsorily tie their hair neatly.</p></li>
+            <li><p>Students should not organize any activities without the knowledge of the management.</p></li>
+            <li><p>Management’s decision is final in dealing with students for violating the rules of the college and the Code of Conduct.</p></li>
+            <li><p>Students should wear uniforms every Monday and also for industrial visits and excursions.</p></li>
+            <li><p>Students should strictly converse only in English inside the campus.</p></li>
+            <li><p>Students who have arrears in the subject papers may be given coaching during evenings after the college hours. Parents are requested to cooperate with the same.</p></li>
+            <li><p>Students should not leave the college during college hours.</p></li>
+            <li><p>Those who feel sick must contact the Head of the Department.</p></li>
+            <li><p>Students are prohibited from organizing any meetings or entertainment in the college or collecting money for any purpose without the permission of the management.</p></li>
+            <li><p>Students guilty of going over to other colleges and institutions to take part in acts of indiscipline, such as organizing distortions and strikes, would be deemed especially culpable and would be punished accordingly.</p></li>
+            <li><p>Teasing, ragging, etc., are punishable offences to the extent of expulsion from the college.</p></li>
+            <li><p>The name of the college or its authorities shall not be used in any publications or in any manner without the permission of the management.</p></li>
+            <li><p>No class or group of students should engage themselves in any public activity or engage in purely social activities without the permission of the management.</p></li>
+            <li><p>Students should refrain from participating in party or communal politics.</p></li>
+            <li><p>Students are expected to read the notice/circulars put up on the notice board regularly.</p></li>
+        </ol>
+    </main>
+    
+</body>
+
+</html>

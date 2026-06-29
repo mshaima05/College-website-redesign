@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Slider</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .slide body {
+      font-family: Arial, sans-serif;
+    }
+
+    .slider-container {
+      width: 80%;
+      margin: 50px auto;
+      overflow: hidden;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slider img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      .slider-container {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="slide">
+
+  <div class="slider-container">
+    <div class="slider">
+      <img src="https://idhayapdy.ac.in/cms/web/upload/gallery/content/20240921042105/2672723-0Untitled-1_11zon.jpg" alt="Image 1">
+      <img src="https://idhayapdy.ac.in/cms/web/upload/gallery/content/20240917011947/4896226-09L0A4535_11zon_11zon.jpg" alt="Image 2">
+      <img src="https://idhayapdy.ac.in/cms/web/upload/gallery/content/20240905031648/7080695-0WhatsApp%20Image%202024-09-05%20at%2014.17.14_dc0d0dd3.jpg" alt="Image 3">
+      <img src="https://idhayapdy.ac.in/cms/web/upload/gallery/content/20241122052414/3361706-0conference.jpg" alt="Image 4">
+    </div>
+  </div>
+
+  <script>
+    let currentIndex = 0;
+    const images = document.querySelectorAll('.slider img');
+    const totalImages = images.length;
+
+    function showNextImage() {
+      currentIndex = (currentIndex + 1) % totalImages;
+      updateSliderPosition();
+    }
+
+    function showPrevImage() {
+      currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+      updateSliderPosition();
+    }
+
+    function updateSliderPosition() {
+      const slider = document.querySelector('.slider');
+      slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    // Automatically move to the next image every 3 seconds
+    setInterval(showNextImage, 3000);
+  </script>
+
+</body>
+</html>

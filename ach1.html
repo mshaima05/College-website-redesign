@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Achievements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1f2833, #4cc3bb);
+            color: white;
+            line-height: 1.6;
+            padding: 20px;
+            text-align: center;
+        }
+
+        
+
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        .achievements {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .achievement-card {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: scale(1.05);
+        }
+
+        .achievement-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .achievement-details {
+            padding: 15px;
+            background: #1f2833;
+            text-align: center;
+        }
+
+        .achievement-details h2 {
+            color: #4cc3bb;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .achievement-details p {
+            color: white;
+            font-size: 1.1em;
+            margin: 5px 0;
+        }
+
+        @media (max-width: 600px) {
+            .achievements {
+                flex-direction: column;
+                align-items: center;
+            }
+            .achievement-card {
+                width: 100%;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .achievements {
+                justify-content: center;
+            }
+            .achievement-card {
+                width: 45%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>College Achievements</h1>
+        <p class="quote">"Success is the sum of small efforts, repeated day in and day out."</p>
+        
+        <div class="achievements">
+            <div class="achievement-card">
+                <img class="achievement-img" src="christ.jpeg" alt="Achievement 1">
+                <div class="achievement-details">
+                    <h2>Christ Tech 2k25</h2>
+                    <p>Department: Computer Science</p>
+                    <p>Won: Overall Trophy</p>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <img class="achievement-img" src="https://idhayapdy.ac.in/cms/web/upload/gallery/front/1312396-WhatsApp%20Image%202025-03-17%20at%2018.18.13_00797b2f.jpg" alt="Achievement 2">
+                <div class="achievement-details">
+                    <h2>Intercollegiate Competition</h2>
+                    <p>Department: English</p>
+                    <p>Won: Overall Trophy</p>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <img class="achievement-img" src="ach2.jpeg" alt="Achievement 1">
+                <div class="achievement-details">
+                    <h2>Synergy 2K25</h2>
+                    <p>Department: Commerce</p>
+                    <p>Won: 1st prize, 2nd prize and 3rd prize in various competitions</p>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <img class="achievement-img" src="ach3.jpeg" alt="Achievement 2">
+                <div class="achievement-details">
+                    <h2>Essay Competition by Indian Institute of Public Administration</h2>
+                    <p>Department: English</p>
+                    <p>Won: First Prize</p>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <img class="achievement-img" src="ach4.jpeg" alt="Achievement 1">
+                <div class="achievement-details">
+                    <h2>Pondicherry Heritage Festival 2025</h2>
+                    <p>Department: BCA and Commerce</p>
+                    <p>Won: Third Prize</p>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <img class="achievement-img" src="ach5.jpeg" alt="Achievement 2">
+                <div class="achievement-details">
+                    <h2>JOSLIT 2K25 </h2>
+                    <p>Department: English</p>
+                    <p>Won: Overall Second Prize</p>
+                </div>
+            </div>
+            <div class="achievement-card">
+                <img class="achievement-img" src="ach6.jpeg" alt="Achievement 2">
+                <div class="achievement-details">
+                    <h2>Intercollegiate Cricket Tournament</h2>
+                    <p>Department: Various departments</p>
+                    <p>Won: Second Prize</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

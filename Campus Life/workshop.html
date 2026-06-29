@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Life - Clubs</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif; 
+    margin: 0; 
+    padding: 0;
+    color: white;
+}
+
+.container {
+    min-height: 100vh; /* Ensures it takes full height */
+    background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+        .sidebar {
+            width: 18%;
+            padding: 48px;
+            margin-left: -40px;
+            text-align: left;
+            margin-top:-30px;
+        }
+        .frame {
+            width: 69%;
+            padding: 20px;
+            margin-top:90px;
+            border-radius: 10px;
+            background: white;
+            color: black;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            overflow-y: auto;
+            max-height: 70vh;
+        }
+        .accordion {
+            background: #1f2833;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .accordion:hover {
+            background: #4cc3bb;
+        }
+        .panel {
+            display: none;
+            padding: 10px;
+            text-align: left;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .panel-intro
+        .intro { background: #d6eaf8; }
+        .activities {
+    background: #d4edda; 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 10px; 
+    display: none; /* Ensures it doesn't show until clicked */
+}
+
+.activity-img-container {
+    width: 48%; 
+    text-align: center;
+}
+
+.activity-img {
+    width: 90%;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.activity-desc {
+    font-size: 14px;
+    color: black;
+    margin-top: 5px;
+}
+
+h3{
+   font-size:30px; 
+}
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Stack sidebar on top */
+        height: auto;
+        padding: 20px;
+    }
+
+    .sidebar {
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .frame {
+        width: 100%;
+        margin-top: 20px;
+        max-height: none;
+        padding: 15px;
+    }
+
+    .activity-img-container {
+        width: 100%; /* Stack images in one column */
+    }
+
+    .activity-img {
+        width: 100%; /* Make images take full width */
+    }
+
+    .accordion {
+        font-size: 14px; /* Adjust font size for better fit */
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar" id="itemsList"></div>
+        <div class="frame" id="contentDisplay">Select a club to view details.</div>
+    </div>
+
+    <script>
+        const clubs = {
+            "Language": {
+                intro: "Explore the world of digital creativity with the Multimedia Club! This club is a hub for aspiring designers, video editors, animators, and content creators. Whether you have a passion for graphic design, video production, or digital storytelling, the Multimedia Club provides a platform to enhance your skills and collaborate on exciting projects. Members get hands-on experience with industry-standard software, participate in creative workshops, and contribute to college events by designing posters, shooting videos, and editing digital content. Join us to unleash your artistic potential and make an impact in the digital space!",
+                activities: "Photo walks, contests, expert sessions, and real-world photography projects.",
+                images: [
+                    {src: "https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231005022309/6032622-4WhatsApp%20Image%202023-09-29%20at%2014.11.08.jpeg", desc: "Students capturing moments during a photo walk."},
+                    {src: "https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231005022309/6032622-4WhatsApp%20Image%202023-09-29%20at%2014.11.08.jpeg", desc: "Photography workshop in progress."},
+                    {src: "https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231005022309/6032622-4WhatsApp%20Image%202023-09-29%20at%2014.11.08.jpeg", desc: "Photography workshop in progress."},
+                    {src: "https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231005022309/6032622-4WhatsApp%20Image%202023-09-29%20at%2014.11.08.jpeg", desc: "Photography workshop in progress."},
+                    {src: "https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231005022309/6032622-4WhatsApp%20Image%202023-09-29%20at%2014.11.08.jpeg", desc: "Photography workshop in progress."},
+                    {src: "https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231005022309/6032622-4WhatsApp%20Image%202023-09-29%20at%2014.11.08.jpeg", desc: "Photography workshop in progress."},
+                    {src: "https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231005022309/6032622-4WhatsApp%20Image%202023-09-29%20at%2014.11.08.jpeg", desc: "Photography workshop in progress."}
+                ]
+            },
+            
+            "English": {
+                intro: "Unleash your inner performer! Participate in skits, plays, and improvisation workshops.",
+                activities: "Stage performances, inter-college drama competitions, and scriptwriting sessions.",
+                img: "drama.jpg",
+                imgDesc: "A live stage performance by drama club members."
+            },
+            "Mathematics": {
+                intro: "For all music lovers! Join jam sessions, learn musical instruments, and compose original tracks.",
+                activities: "Karaoke sessions, live performances, and musical composition workshops.",
+                img: "music.jpg",
+                imgDesc: "Club members performing a musical piece at a college event."
+            },
+            "Computer Science": {
+                intro: "Move to the rhythm! Explore different dance forms and participate in competitions.",
+                activities: "Regular dance workshops, cultural festival performances, and choreography sessions.",
+                img: "dance.jpg",
+                imgDesc: "Students showcasing their talent during a dance competition."
+            },
+            "Computer Applications": {
+                intro: "Move to the rhythm! Explore different dance forms and participate in competitions.",
+                activities: "Regular dance workshops, cultural festival performances, and choreography sessions.",
+                img: "dance.jpg",
+                imgDesc: "Students showcasing their talent during a dance competition."
+            },
+            "Commerce": {
+                intro: "Move to the rhythm! Explore different dance forms and participate in competitions.",
+                activities: "Regular dance workshops, cultural festival performances, and choreography sessions.",
+                img: "dance.jpg",
+                imgDesc: "Students showcasing their talent during a dance competition."
+            },
+            "Corporate Secretaryship": {
+                intro: "Move to the rhythm! Explore different dance forms and participate in competitions.",
+                activities: "Regular dance workshops, cultural festival performances, and choreography sessions.",
+                img: "dance.jpg",
+                imgDesc: "Students showcasing their talent during a dance competition."
+            }, 
+            "Biochemistry": {
+                intro: "Move to the rhythm! Explore different dance forms and participate in competitions.",
+                activities: "Regular dance workshops, cultural festival performances, and choreography sessions.",
+                img: "dance.jpg",
+                imgDesc: "Students showcasing their talent during a dance competition."
+            },
+            "Physics": {
+                intro: "Move to the rhythm! Explore different dance forms and participate in competitions.",
+                activities: "Regular dance workshops, cultural festival performances, and choreography sessions.",
+                img: "dance.jpg",
+                imgDesc: "Students showcasing their talent during a dance competition."
+            }
+        };
+
+        function showItems() {
+            let itemsList = document.getElementById("itemsList");
+            itemsList.innerHTML = "<h3>WORKSHOP</h3>";
+            Object.keys(clubs).forEach(item => {
+                let button = document.createElement("button");
+                button.innerText = item;
+                button.className = "accordion";
+                button.onclick = function() { showContent(item); };
+                itemsList.appendChild(button);
+            });
+        }
+
+        function showContent(item) {
+    let contentDisplay = document.getElementById("contentDisplay");
+    let club = clubs[item];
+
+    let imagesHtml = club.images.map(img => `
+        <div class="activity-img-container">
+            <img src="${img.src}" alt="Activity Image" class="activity-img">
+            <p class="activity-desc">${img.desc}</p>
+        </div>
+    `).join("");
+
+    contentDisplay.innerHTML = `
+        <h2>${item}</h2>
+        <button class="accordion">Introduction</button>
+        <div class="panel intro" style="display: none;">${club.intro}</div>
+        <button class="accordion">Activities</button>
+        <div class="panel activities">
+            <p>${club.activities}</p>
+            ${imagesHtml}
+        </div>
+    `;
+    setupAccordion();
+}
+
+function setupAccordion() {
+    let acc = document.getElementsByClassName("accordion");
+    for (let i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            let panel = this.nextElementSibling;
+            
+            if (panel.classList.contains("activities")) {
+                panel.style.display = panel.style.display === "flex" ? "none" : "flex"; 
+            } else {
+                panel.style.display = panel.style.display === "block" ? "none" : "block";
+            }
+        });
+    }
+}
+
+
+        showItems();
+    </script>
+</body>
+</html>

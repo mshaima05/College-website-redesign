@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1f2833;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+        .card {
+            background-color: #0B737E;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            color: white;
+            text-align: center;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            background-color: #66fcf1;
+            color: #1F2833;
+        }
+        h2 {
+            margin: 10px 0;
+            font-size: 22px;
+        }
+        p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        .card i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #66fcf1;
+            transition: color 0.3s;
+        }
+        .card:hover i {
+            color: #1f2833;
+        }
+        .go-button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #66fcf1;
+            color: #1f2833;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .go-button:hover {
+            background-color: #1f2833;
+            color: #66fcf1;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Staff Dashboard</h1>
+    </header>
+    <div class="dashboard">
+        <div class="card">
+            <i class="fas fa-calendar-alt"></i>
+            <h2>Class Schedule</h2>
+            <p>Manage and view class schedules.</p>
+            <button class="go-button" onclick="location.href='stafftimetable.html'">Go</button>
+        </div>
+        <div class="card">
+            <i class="fas fa-user-edit"></i>
+            <h2>Attendance Management</h2>
+            <p>Update and track student attendance.</p>
+            <button class="go-button" onclick="location.href='staffattendance.html'">Go</button>
+        </div>
+        <div class="card">
+            <i class="fas fa-file-alt"></i>
+            <h2>Exam Management</h2>
+            <p>Create and manage exam details and results.</p>
+            <button class="go-button" onclick="location.href='staffresults.html'">Go</button>
+        </div>
+        <div class="card">
+            <i class="fas fa-book"></i>
+            <h2>Course Materials</h2>
+            <p>Upload and manage study materials.</p>
+            <button class="go-button" onclick="location.href='staffcourse.html'">Go</button>
+        </div>
+        <div class="card">
+            <i class="fas fa-bullhorn"></i>
+            <h2>Announcements</h2>
+            <p>Post important college announcements.</p>
+            <button class="go-button" onclick="location.href='staffnotice.html'">Go</button>
+        </div>
+        <div class="card">
+            <i class="fas fa-user"></i>
+            <h2>Profile</h2>
+            <p>View and update staff profile information.</p>
+            <button class="go-button" onclick="location.href='staffprofile.html'">Go</button>
+        </div>
+    </div>
+</body>
+</html>

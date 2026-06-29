@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Transportation</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1f2833, #4cc3bb);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .title {
+            font-size: 42px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 20px;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .card {
+            position: relative;
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 350px;
+            text-align: left;
+            color: black;
+        }
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #1f2833;
+        }
+        .card-text {
+            font-size: 16px;
+            opacity: 0.9;
+            color: #333;
+        }
+        @media (max-width: 768px) {
+            .cards {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">College Transportation</h1>
+        <p class="subtitle">Our college provides a well-structured transportation system with modern, safe, and comfortable buses covering major routes.</p>
+        <div class="cards">
+            <div class="card">
+                <img src="https://source.unsplash.com/600x400/?college,bus" alt="Luxury Buses">
+                <div class="card-content">
+                    <h3 class="card-title">Comfortable Buses</h3>
+                    <p class="card-text">Spacious buses with comfortable seating for a smooth and enjoyable ride.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/600x400/?route,map" alt="Smart Route Planning">
+                <div class="card-content">
+                    <h3 class="card-title">Smart Routes</h3>
+                    <p class="card-text">Optimized routes covering all major locations for maximum convenience.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://source.unsplash.com/600x400/?gps,tracking" alt="AI-Powered GPS">
+                <div class="card-content">
+                    <h3 class="card-title">Safety & GPS</h3>
+                    <p class="card-text">Expert drivers and AI-powered tracking ensure a secure journey.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

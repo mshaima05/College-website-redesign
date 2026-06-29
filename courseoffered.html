@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses Offered</title>
+    <style>
+        /* Body and overall page styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #eaf7ff; /* Light blue background */
+            color: #333;
+            animation: fadeInBody 1s ease-in-out; /* Fade-in animation for body */
+        }
+        header {
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: #fff;
+            font-size: 40px;
+            font-weight:bold;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            width: 90%;
+            margin: 20px auto;
+            text-align: center;
+        }
+        h1 {
+            text-align: center;
+            color: #0056b3; /* Darker blue for text */
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        /* Table container */
+        .table-container {
+            background-color: #ffffff; /* White background for contrast */
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+            animation: fadeInTable 1.2s ease-in-out; /* Fade-in animation for table */
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #f9f9f9; /* Light gray background */
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color:  #4cc3bb; /* Blue header */
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f1f9ff; /* Lighter blue for even rows */
+        }
+        tr:hover {
+            background-color: #cceeff; /* Highlight row on hover */
+            transform: scale(1.01); /* Slight zoom on hover */
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Fade-in animation for rows */
+        tr {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideIn 0.8s forwards;
+        }
+        tr:nth-child(odd) {
+            animation-delay: 0.1s;
+        }
+        tr:nth-child(even) {
+            animation-delay: 0.2s;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInBody {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInTable {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 600px) {
+            table, th, td {
+                font-size: 14px;
+            }
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>Courses Offered</header>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Degree</th>
+                        <th>Programme</th>
+                        <th>Duration</th>
+                        <th>Intake</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>B.Sc.(Hons)</td>
+                        <td>Mathematics</td>
+                        <td>4 years / 8 semesters</td>
+                        <td>50</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>B.Sc.(Hons)</td>
+                        <td>Physics</td>
+                        <td>4 years / 8 semesters</td>
+                        <td>50</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>B.Com(Hons)</td>
+                        <td>Corporate Secretaryship</td>
+                        <td>4 years / 8 semesters</td>
+                        <td>150</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>B.Sc.(Hons)</td>
+                        <td>Bio-Chemistry</td>
+                        <td>4 years / 8 semesters</td>
+                        <td>50</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>B.Sc.(Hons)</td>
+                        <td>Computer Science</td>
+                        <td>4 years / 8 semesters</td>
+                        <td>100</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>B.Com(Hons)</td>
+                        <td>General</td>
+                        <td>4 years / 8 semesters</td>
+                        <td>150</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>B.A.(Hons)</td>
+                        <td>English</td>
+                        <td>4 years / 8 semesters</td>
+                        <td>50</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>B.C.A</td>
+                        <td>B.C.A</td>
+                        <td>4 years / 8 semesters</td>
+                        <td>50</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

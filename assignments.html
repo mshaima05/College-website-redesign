@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Assignments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1f2833;
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            color: white;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .content {
+            padding: 40px;
+        }
+        select {
+            padding: 10px 20px;
+            margin: 20px;
+            border: 2px solid #66fcf1;
+            border-radius: 8px;
+            background-color: #0b0c10;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        option {
+            background-color: #1f2833;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+            color: white;
+            font-size: 16px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #66fcf1;
+        }
+        th {
+            background-color: #66fcf1;
+            color: #1f2833;
+        }
+        a, button {
+            color: #66fcf1;
+            background-color: transparent;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid #66fcf1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        a:hover, button:hover {
+            background-color: #66fcf1;
+            color: #1f2833;
+            transform: scale(1.1);
+        }
+        input[type="file"] {
+            margin: 20px;
+            padding: 10px;
+            color: white;
+            background-color: #0b0c10;
+            border: 2px solid #66fcf1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        #uploadSection {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>View Assignments</h1>
+    </header>
+    <div class="content">
+        <h2>Select Semester to View Assignments</h2>
+        <select onchange="showAssignments(this.value)">
+            <option value="">--Select Semester--</option>
+            <option value="Semester 1">Semester 1</option>
+            <option value="Semester 2">Semester 2</option>
+            <option value="Semester 3">Semester 3</option>
+            <option value="Semester 4">Semester 4</option>
+            <option value="Semester 5">Semester 5</option>
+            <option value="Semester 6">Semester 6</option>
+            <option value="Semester 7">Semester 7</option>
+            <option value="Semester 8">Semester 8</option>
+        </select>
+
+        <table id="assignmentsTable"></table>
+
+        <div id="uploadSection">
+            <h2>Upload Assignment</h2>
+            <input type="file" id="fileUpload" accept=".pdf,.doc,.docx">
+            <button onclick="uploadAssignment()">Upload</button>
+        </div>
+
+        <a href="studashboard.html">Back to Dashboard</a>
+    </div>
+
+    <script>
+        function showAssignments(semester) {
+            const assignmentsTable = document.getElementById('assignmentsTable');
+            const uploadSection = document.getElementById('uploadSection');
+            const assignmentData = {
+                'Semester 1': ['Maths', 'Physics', 'Chemistry'],
+                'Semester 2': ['C Programming', 'Java', 'Web Tech'],
+                'Semester 3': ['PHP', 'Networking', 'AI'],
+                'Semester 4': ['DBMS', 'OS', 'Data Structures'],
+                'Semester 5': ['Security', 'Project Management', 'Robotics'],
+                'Semester 6': ['Python', 'Machine Learning', 'Data Science'],
+                'Semester 7': ['Cloud Computing', 'Blockchain', 'IoT'],
+                'Semester 8': ['Big Data', 'Cyber Security', 'Capstone Project']
+            };
+
+            if (semester && assignmentData[semester]) {
+                const subjects = assignmentData[semester];
+                assignmentsTable.innerHTML = `
+                    <tr>
+                        <th>Subject</th>
+                        <th>Assignment Status</th>
+                    </tr>
+                    ${subjects.map(subject => `<tr><td>${subject}</td><td>Pending</td></tr>`).join('')}
+                `;
+                uploadSection.style.display = 'block';
+            } else {
+                assignmentsTable.innerHTML = '';
+                uploadSection.style.display = 'none';
+            }
+        }
+
+        function uploadAssignment() {
+            const fileInput = document.getElementById('fileUpload');
+            if (fileInput.files.length > 0) {
+                alert('Assignment uploaded successfully: ' + fileInput.files[0].name);
+                fileInput.value = '';
+            } else {
+                alert('Please select a file to upload.');
+            }
+        }
+    </script>
+</body>
+</html>

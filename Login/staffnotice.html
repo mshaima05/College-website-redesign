@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notice Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1f2833;
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            color: white;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .content {
+            padding: 40px;
+        }
+        input, button, textarea {
+            margin: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #66fcf1;
+            background-color: #0b0c10;
+            color: white;
+            font-size: 16px;
+        }
+        a, button {
+            color: #66fcf1;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid #66fcf1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        a:hover, button:hover {
+            background-color: #66fcf1;
+            color: #1f2833;
+            transform: scale(1.1);
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 60%;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #66fcf1;
+        }
+        th {
+            background-color: #66fcf1;
+            color: #1f2833;
+        }
+        td {
+            background-color: #0b0c10;
+        }
+    </style>
+    <script>
+        let notices = [];
+
+        function addNotice() {
+            const noticeDate = document.getElementById('noticeDateInput').value;
+            const noticeTitle = document.getElementById('noticeTitleInput').value;
+            const noticeDetails = document.getElementById('noticeDetailsInput').value;
+            if (noticeDate && noticeTitle && noticeDetails) {
+                notices.push({ date: noticeDate, title: noticeTitle, details: noticeDetails });
+                alert('Notice added successfully!');
+                displayNotices();
+            } else {
+                alert('Please fill out all fields.');
+            }
+        }
+
+        function displayNotices() {
+            const table = document.getElementById('noticesTable');
+            let rows = '<tr><th>Date</th><th>Notice Title</th><th>Description</th></tr>';
+            notices.forEach(notice => {
+                rows += `<tr><td>${notice.date}</td><td>${notice.title}</td><td>${notice.details}</td></tr>`;
+            });
+            table.innerHTML = rows;
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Manage Notices</h1>
+    </header>
+    <div class="content">
+        <input type="date" id="noticeDateInput" placeholder="Select Date"><br>
+        <input type="text" id="noticeTitleInput" placeholder="Enter Notice Title"><br>
+        <textarea id="noticeDetailsInput" placeholder="Enter Notice Details" rows="4" cols="50"></textarea><br>
+        <button onclick="addNotice()">Add Notice</button>
+        <br>
+        <table id="noticesTable"></table>
+        <br>
+        <a href="staffdashboard.html">Back to Dashboard</a>
+    </div>
+</body>
+</html>

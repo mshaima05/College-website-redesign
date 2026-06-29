@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <title>Cyber Association</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+            color: #333;
+        }
+        .intro-card {
+  background: #ffffff;
+  padding: 5px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.vm-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.vm-card {
+  background: linear-gradient(135deg, #1f2833, #4cc3bb);
+  color: #fff;
+  flex: 1 1 300px;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.vm-card:hover {
+  transform: translateY(-10px);
+}
+
+.vm-card i {
+  font-size: 2.2rem;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.vm-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.vm-card p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #f1f1f1;
+}
+
+@media (max-width: 768px) {
+  .vm-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .content-section {
+            margin-bottom: 40px;
+        }
+        .content-section h2 {
+            font-size: 2rem;
+            border-bottom: 3px solid #4cc3bb;
+            padding-bottom: 10px;
+            color:#1b1b56;
+        }
+        .two-column {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .two-column div {
+            flex: 1;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .grid-item {
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);  
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+            color:aliceblue;
+        }
+        .cta {
+            text-align: center;
+            padding: 40px;
+            background: #4cc3bb;
+            color: white;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        .cta a {
+            display: inline-block;
+            background: white;
+            color: #1f2833;
+            padding: 12px 25px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .cta a:hover {
+            background: #1f2833;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .two-column {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    
+    <div class="container">
+
+        <!-- Hindi Association -->
+        <section class="content-section">
+          <h2>About Nakshatra Association</h2>
+          <div class="intro-card">
+            <p>Nakshatra Association is a dynamic student body dedicated to celebrating and promoting the beauty of the Hindi language, literature, and culture. The association serves as a creative platform for students to engage in literary activities, workshops, poetry recitals, and cultural events. Nakshatra, meaning star in Hindi, symbolizes the association’s mission to inspire and nurture students’ passion for Hindi, encouraging them to shine in their linguistic and artistic endeavors while fostering a deeper appreciation of Hindi heritage.</p>
+          </div>
+        </section>
+        <section class="content-section">
+          <h2>Vision & Mission</h2>
+          <div class="vm-wrapper">
+            <div class="vm-card">
+              <i class="fas fa-eye"></i>
+              <h3>Vision</h3>
+              <p>To inspire a deep appreciation for Hindi language and literature, fostering creativity, cultural awareness, and intellectual growth among students.</p>
+            </div>
+            <div class="vm-card">
+              <i class="fas fa-bullseye"></i>
+              <h3>Mission</h3>
+              <p>To promote the Hindi language through literary events, workshops, and cultural activities, while encouraging students to engage with and preserve the rich heritage of Hindi literature and arts.</p>
+            </div>
+          </div>
+        </section>
+      
+        <!-- French Association -->
+        <section class="content-section">
+          <h2>About L'Arc-en-ciel Association</h2>
+          <div class="intro-card">
+            <p>L'Arc-en-ciel Association is the official student body of the French Department, dedicated to promoting the beauty of the French language, culture, and literature. The association serves as a vibrant platform for students to immerse themselves in the French language through cultural exchanges, language workshops, and interactive events. L'Arc-en-ciel, which means The Rainbow in French, reflects our diverse approach to learning the French language, celebrating its rich cultural heritage and fostering global connections.</p>
+          </div>
+        </section>
+        <section class="content-section">
+          <h2>Vision & Mission</h2>
+          <div class="vm-wrapper">
+            <div class="vm-card">
+              <i class="fas fa-eye"></i>
+              <h3>Vision</h3>
+              <p>To inspire a love for the French language and culture, and to create a community of learners who embrace linguistic diversity and global understanding.</p>
+            </div>
+            <div class="vm-card">
+              <i class="fas fa-bullseye"></i>
+              <h3>Mission</h3>
+              <p>To provide students with opportunities to enhance their proficiency in French through cultural events, language workshops, and engaging activities that promote the appreciation of French heritage and foster international communication.</p>
+            </div>
+          </div>
+        </section>
+      
+        <!-- Tamil Association -->
+        <section class="content-section">
+          <h2>About Udhayam Association</h2>
+          <div class="intro-card">
+            <p>Udhayam Association is the official student body dedicated to the promotion and celebration of the Tamil language, literature, and culture. The association serves as a platform for students to engage with Tamil literature, art, and traditions through events, workshops, and cultural activities. Udhayam, meaning rising sun in Tamil, reflects the association’s mission to illuminate the path of Tamil heritage, encouraging students to embrace and preserve the richness of the Tamil language and its cultural legacy.</p>
+          </div>
+        </section>
+        <section class="content-section">
+          <h2>Vision & Mission</h2>
+          <div class="vm-wrapper">
+            <div class="vm-card">
+              <i class="fas fa-eye"></i>
+              <h3>Vision</h3>
+              <p>To promote and preserve the Tamil language and culture, fostering a deeper connection with Tamil heritage while inspiring creativity, intellectual growth, and cultural pride among students.</p>
+            </div>
+            <div class="vm-card">
+              <i class="fas fa-bullseye"></i>
+              <h3>Mission</h3>
+              <p>To engage students in the exploration of Tamil literature, language, and arts through workshops, events, and cultural activities, encouraging them to celebrate and contribute to the rich legacy of Tamil culture.</p>
+            </div>
+          </div>
+        </section>
+      
+      </div>
+      
+      
+    
+    
+</body>
+</html>

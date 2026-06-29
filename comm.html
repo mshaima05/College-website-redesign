@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Department of Computer Science</title>
+  <style>
+    * {
+  box-sizing: border-box;
+}
+
+    .big body {
+      background: linear-gradient(135deg, #f1f1f1, #e2e8f0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+
+.card h3 {
+    font-size: 22px;
+    color: #1c0e36;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+}
+
+        
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0px; /* Square corners */
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            background-color: transparent; /* Make card transparent */
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            color: #1c0e36;
+            margin-bottom: 8px;
+        }
+
+        .date-box {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);  
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+            font-size: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .date-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .date-box .day {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .date-box .month {
+            font-size: 14px;
+        }
+        .card-content p{
+            padding-bottom:15px;
+        }
+        
+
+        .button {
+            text-decoration: none;
+            background: #4cc3bb;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .button:hover {
+            background: #4cc3bb;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      background: linear-gradient(135deg, #f1f1f1, #e2e8f0);
+    }
+
+    header {
+    border-top-color: #1b1b56;
+    background: linear-gradient(45deg, #66fcf1, #1f2833);
+    color: white;
+    text-align: center;
+    padding: 15px !important;
+    font-size: 18px !important;
+}
+
+#main-header h1 {
+    font-size: 2.5rem !important; /* Adjust as per your preferred font size */
+    font-weight: bold !important;  /* Ensure bold font */
+    margin: 0;                    /* Remove any margin that might be added by Bootstrap */
+    padding: 0;                   /* Remove padding */
+    color: white;                 /* Ensure text color is consistent */
+}
+
+/* Optional: If you want to target specific parent containers to prevent Bootstrap styles */
+#main-header {
+    font-family: 'Arial', sans-serif;  /* Make sure font-family is as per your preference */
+    margin: 0;                         /* Ensure no margin */
+    padding: 0;                        /* Ensure no padding */
+}
+#dynamic-content {
+    margin-left: 250px; /* Same as sidebar width */
+    padding: 20px;
+}
+
+
+
+    .containerx {
+      display: flex;
+      flex-direction: row;
+      min-height: 100vh;
+    }
+
+    .sidebarx {
+      background-color: #0b0c10;
+      color: #1f2833;
+      padding: 20px;
+      width: 20% !important;
+      min-width: 200px; /* Prevents shrinking */
+  max-width: 250px;
+
+  
+    }
+
+    .sidebarx a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      margin: 10px 0;
+      font-size: 16px;
+      padding: 10px;
+      border-radius: 5px;
+      transition: background-color 0.3s, transform 0.3s;
+      
+      text-align:left;
+    }
+    
+    .sidebarx {
+  width: 20% !important;
+  min-width: 200px !important;
+  max-width: 250px !important;
+  background-color: #0b0c10 !important;
+}
+
+.sidebarx a {
+  display: block !important;
+  width: 100% !important;
+  text-align: left !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  padding: 12px 15px !important;
+  
+}
+
+.sidebarx a:hover, 
+.sidebarx a.active {
+  transform: perspective(300px) rotateY(15deg) !important;
+  background: linear-gradient(45deg, #66fcf1, #1f2833) !important;
+  color: black !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  padding: 12px 15px !important;
+  
+}
+
+    .sidebarx a:hover {
+  transform: perspective(300px) rotateY(15deg);
+  background: linear-gradient(45deg, #66fcf1, #1f2833);
+  color: black;
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebarx a.active {
+  transform: perspective(300px) rotateY(15deg);
+  background: linear-gradient(45deg, #66fcf1, #1f2833);
+  color: black;
+  transition: transform 0.3s ease-in-out;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+    .cardx {
+      background: #f7fafd;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      padding: 37px;
+      margin: 20px 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-size:1.3rem;
+      font-weight: 500;
+      line-height:1.6;
+
+    }
+
+    .cardx:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .cardx h3 {
+      color: #1b1b56;
+    }
+
+    .cardx p {
+      margin: 10px 0;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #1f2833;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      padding: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      display: none;
+      transition: transform 0.3s;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px);
+    }
+    
+.hidden {
+      display: none;
+    }
+    
+        #top body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: white;
+            color: black;
+            text-align: center;
+        }
+        .topper-container {
+            display: none;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .topper-card {
+            position: relative;
+            width: 250px;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+        .gold-medal {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 24px;
+        }
+        .toggle-button {
+            background: #4cc3bb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        @media (max-width: 768px) {
+            .topper-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        #fac body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .faculty-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .faculty-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 25px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .faculty-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .faculty-card h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .faculty-card p {
+            font-size: 15px;
+            color: #e0e0e0;
+            margin-bottom: 10px;
+        }
+
+        .view-profile-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 5px 15px rgba(0, 114, 255, 0.5);
+        }
+
+        .view-profile-btn:hover {
+            background: linear-gradient(45deg, #0072ff, #00c6ff);
+            box-shadow: 0 7px 20px rgba(0, 114, 255, 0.7);
+        }
+        #dynamic-content {
+   width: 100%;
+   margin: 0;
+   padding: 0;
+}
+.cardx h2{
+  margin-top:0px;
+  color: #1b1b56;
+}
+.sidebarx a {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    font-weight: normal !important;
+    text-decoration: none !important;
+    color: white !important;
+    background: none !important;
+}
+.contentx {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+
+  </style>
+</head>
+<body>
+    <div class="content">
+  <header id="main-header">
+    <h1>Department of Commerce</h1>
+  </header>
+
+  <div class="containerx">
+    <!-- Sidebar -->
+    <div class="sidebarx">
+        <a href="javascript:void(0);" onclick="loadContent('intro_comm.html')">About the Department</a>
+        <a href="javascript:void(0);" onclick="loadContent('associationfinal.html')">Association</a>
+      <a href="javascript:void(0);" onclick="loadContent('facultyfinal.html')">Faculty Profile</a>
+      
+     
+
+      <a href="javascript:void(0);" onclick="loadContent('toppersfinal.html')">Student Toppers</a>
+      <a href="javascript:void(0);" onclick="loadContent('car1.html')">Department Activities</a>
+    </div>
+
+    <!-- Content -->
+    <div id="dynamic-content">
+   
+</div>
+</div>
+</div>
+  <!-- Back to Top Button -->
+  <script>
+    function loadContent(page) {
+        fetch(page)
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById("content").innerHTML = html;
+            })
+            .catch(error => console.log("Error loading page:", error));
+    }
+
+    // ✅ Use event delegation so buttons always work
+    document.addEventListener("click", function(event) {
+        if (event.target.classList.contains("toggle-button")) {
+            let container = event.target.nextElementSibling; // Get next div (toppers list)
+            if (container && container.classList.contains("topper-container")) {
+                container.style.display = container.style.display === "flex" ? "none" : "flex";
+            }
+        }
+    });
+</script>
+
+
+
+ 
+<button class="back-to-top" onclick="scrollToTop()">↑</button>
+  <script>
+    // Back to Top Button Functionality
+    const backToTopButton = document.querySelector('.back-to-top');
+
+    window.onscroll = function () {
+      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        backToTopButton.style.display = 'block';
+      } else {
+        backToTopButton.style.display = 'none';
+      }
+    };
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+  <script>
+    function loadContent(file) {
+      // Fetch the content from the specified HTML file
+      fetch(file)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.text();
+        })
+        .then(data => {
+          // Replace the content inside the dynamic-content section with the loaded content
+          document.getElementById('dynamic-content').innerHTML = data;
+        })
+        .catch(error => {
+          console.error('There was a problem with the fetch operation:', error);
+        });
+    }
+    document.getElementById("dynamic-content").addEventListener("load", function() {
+    document.querySelector("header").style.padding = "1px";
+});
+
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const sidebarLinks = document.querySelectorAll(".sidebarx a");
+
+    function activateLink(clickedLink) {
+        // Remove active class from all links
+        sidebarLinks.forEach(link => link.classList.remove("active"));
+
+        // Add active class to the clicked link
+        clickedLink.classList.add("active");
+    }
+
+    sidebarLinks.forEach(link => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();  // Prevent default link behavior
+            activateLink(this);
+        });
+    });
+});
+
+
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    loadContent('intro_comm.html'); // Automatically load chumma.html when the page loads
+
+    const sidebarLinks = document.querySelectorAll(".sidebarx a");
+
+    function activateLink(clickedLink) {
+        // Remove active class from all links
+        sidebarLinks.forEach(link => link.classList.remove("active"));
+
+        // Add active class to the clicked link
+        clickedLink.classList.add("active");
+    }
+
+    sidebarLinks.forEach(link => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault(); // Prevent default link behavior
+            activateLink(this);
+        });
+    });
+});
+
+  </script>
+    
+</body>
+</html>

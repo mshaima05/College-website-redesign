@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Life - Clubs</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif; 
+    margin:-50px; 
+    padding: 0;
+    color: white;
+}
+
+.container {
+    min-height: 100vh; /* Ensures it takes full height */
+    background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+        .sidebar {
+            width: 18%;
+            padding: 48px;
+            margin-left: -40px;
+            text-align: left;
+            margin-top:-30px;
+        }
+        .frame {
+            width: 69%;
+            padding: 20px;
+            margin-top:90px;
+            border-radius: 10px;
+            background: white;
+            color: black;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            overflow-y: auto;
+            max-height: 70vh;
+        }
+        .content-accordion {
+            background: #1f2833;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .sidebar-accordion {
+            background: #1f2833;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .content-accordion:hover {
+            background: #4cc3bb;
+        }
+        .sidebar-accordion:hover {
+            background: #4cc3bb;
+        }
+        .panel {
+            display: none;
+            padding: 10px;
+            text-align: left;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .panel-intro
+        .intro { background: #d6eaf8; }
+        .activities {
+    background: #d4edda; 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: space-between; /* Ensure space between images */
+    gap: 10px; 
+    display: none; /* Ensures it doesn't show until clicked */
+}
+
+.activity-img-container {
+    width: 48%; /* Ensure two images can fit in one row */
+    text-align: center;
+}
+
+.activity-img {
+    width: 90%; /* Make images take up 90% of the container width */
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.activity-desc {
+    font-size: 14px;
+    color: black;
+    margin-top: 5px;
+}
+h3{
+   font-size:30px; 
+}
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Stack sidebar on top */
+        height: auto;
+        padding: 75px;
+    }
+
+    .sidebar {
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .frame {
+        width: 100%;
+        margin-top: 20px;
+        max-height: none;
+        padding: 15px;
+    }
+
+    .activity-img-container {
+        width: 100%; /* Stack images in one column */
+    }
+
+    .activity-img {
+        width: 100%; /* Make images take full width */
+    }
+
+    .accordion {
+        font-size: 14px; /* Adjust font size for better fit */
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar" id="itemsList"></div>
+        <div class="frame" id="contentDisplay">Select a cell to view details.</div>
+    </div>
+
+    <script>
+        const clubs = {
+    "Research and Develpoment Cell": {
+        intro: "Research and Development Cell - Pioneering Innovation and Excellence: The Research and Development (R&D) Cell of our college plays a crucial role in fostering an environment of intellectual growth, innovation, and technological advancement. Committed to bridging the gap between academia and industry, the R&D Cell provides an invaluable platform for students, faculty, and researchers to explore new ideas, conduct cutting-edge research, and develop real-world solutions to contemporary challenges. Our cell encourages a strong research culture that extends beyond theoretical learning, focusing on practical, hands-on experimentation and project-based research. It provides resources, funding, and mentorship for students and faculty to pursue innovative projects across various fields, including engineering, science, technology, and humanities. We believe in nurturing creative ideas and turning them into tangible innovations that can make a significant impact on society. Through collaborations with industry partners, government organizations, and other academic institutions, the R&D Cell enables students to work on projects that not only enhance their academic understanding but also provide practical solutions to global issues. We host workshops, seminars, and conferences to share knowledge and keep our community updated with the latest trends in research and technology. In addition to individual research projects, the R&D Cell promotes interdisciplinary collaborations, where students from diverse fields can work together, combining their expertise to address complex problems. This approach helps cultivate a holistic understanding of emerging technologies and their real-world applications. The cell also encourages students to participate in national and international research competitions, ensuring that their work is recognized on a global scale. By fostering a spirit of inquiry, creativity, and collaboration, the R&D Cell empowers students to become the next generation of researchers, innovators, and problem-solvers. Our mission is clear: to drive excellence in research, encourage innovative thinking, and contribute meaningfully to the progress of knowledge and technology.!",
+        activities: "Photo walks, contests, expert sessions, and real-world photography projects.",
+        images: [
+            {src: "https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231005022309/6032622-4WhatsApp%20Image%202023-09-29%20at%2014.11.08.jpeg", desc: "Students capturing moments during a photo walk."}
+        ]
+    },
+    "Anti Ragging Cell": {
+        intro: "Anti-Ragging Cell - Ensuring a Safe and Respectful Environment: The Anti-Ragging Cell of our college is dedicated to creating a safe, inclusive, and supportive environment for all students, free from any form of harassment or misconduct. Ragging is strictly prohibited on campus, and the Anti-Ragging Cell plays a pivotal role in preventing, addressing, and eliminating ragging incidents. The cell is committed to upholding the rights and dignity of every student by ensuring that they can pursue their education without fear or discomfort. The Anti-Ragging Cell implements comprehensive awareness programs, workshops, and campaigns to educate students and staff about the negative impacts of ragging and to emphasize the importance of respect and mutual understanding. The cell is proactive in its approach, conducting regular monitoring and sensitization programs to create an atmosphere of respect and camaraderie among students. In case of any ragging incidents, the cell ensures prompt action by investigating the matter thoroughly and taking appropriate disciplinary measures as per college guidelines and legal provisions. It provides a confidential platform for students to report incidents and offers counseling and support for affected individuals. The Anti-Ragging Cell also works closely with the college administration and local authorities to create a robust framework that ensures the welfare and safety of students. By promoting values of empathy, respect, and inclusivity, the cell strives to cultivate a campus culture that encourages healthy relationships, mutual respect, and personal growth. The core mission of the Anti-Ragging Cell is to foster a positive and harassment-free campus environment, where students can engage in their academic and extracurricular activities with confidence and peace of mind.",
+        activities: "Coding bootcamps, inter-college hackathons, and AI & web development training.",
+        images: [
+            {src: "coding.jpg", desc: "Students participating in a late-night hackathon."}
+        ]
+    },
+    "Students Grievance Cell": {
+        intro: "Students' Grievance Cell - Ensuring Fairness and Resolution: The Students' Grievance Cell is dedicated to addressing and resolving the concerns and grievances of students in a fair and timely manner. This cell serves as a platform for students to express their concerns regarding various aspects of their academic and non-academic experiences, including issues related to teaching, infrastructure, examinations, and campus facilities. The Grievance Cell ensures that students' complaints are heard, taken seriously, and resolved in a transparent manner. The primary objective of the Students' Grievance Cell is to create an environment where students feel safe and supported. It is committed to providing a fair and neutral process for resolving issues and ensuring that students' rights are protected. The cell functions with the principles of impartiality, confidentiality, and respect for all individuals involved. The cell handles grievances through a structured procedure, starting with the submission of a written complaint by the student. After a thorough review and investigation, appropriate action is taken to address the concern, with the aim of providing a satisfactory resolution. In cases where necessary, the grievance is escalated to the appropriate authorities, and the student is kept informed throughout the process. Additionally, the Students' Grievance Cell works proactively to identify common issues faced by students and recommends solutions to the management to improve the overall student experience. Through regular feedback mechanisms and open communication channels, the cell encourages students to voice their concerns, ensuring that their voices contribute to positive changes within the institution. By maintaining a transparent and accessible grievance redressal system, the cell aims to foster a positive and conducive learning environment, where students are able to thrive academically and socially without fear of discrimination or injustice.",
+        activities: "Stage performances, inter-college drama competitions, and scriptwriting sessions.",
+        images: [
+            {src: "drama.jpg", desc: "A live stage performance by drama club members."}
+        ]
+    },
+    "Sexual Harassment Cell": {
+        intro: "Sexual Harassment Cell - Promoting a Safe and Respectful Environment: The Sexual Harassment Cell is committed to providing a safe and supportive environment for all students, faculty, and staff, free from any form of sexual harassment. The cell works towards ensuring that the institution is a place where individuals are treated with dignity and respect, and their rights are protected. The primary objective of the Sexual Harassment Cell is to prevent and address any incidents of sexual harassment within the campus. The cell is dedicated to promoting awareness, educating the community about sexual harassment, and creating a culture of respect and equality. The cell provides a confidential and accessible platform for students, faculty, and staff to report any incidents of harassment without fear of retaliation or discrimination. All complaints are treated with the utmost seriousness and are investigated in a thorough, fair, and impartial manner. The cell also offers counseling and support to those affected by sexual harassment, ensuring that they receive the necessary care and assistance during the process. The Sexual Harassment Cell follows a clear and transparent procedure for addressing complaints, which includes an inquiry into the matter, a report on the findings, and appropriate disciplinary actions if required. The institution also takes proactive steps by organizing workshops, seminars, and awareness programs to educate the community about sexual harassment laws, rights, and preventive measures. The Sexual Harassment Cell plays a critical role in fostering a safe learning and working environment, where individuals can engage in academic and professional pursuits without fear of harassment. It ensures that any act of harassment is addressed promptly, and justice is served. Through its efforts, the cell strives to uphold the values of equality, respect, and safety for everyone on campus.",
+        activities: "Karaoke sessions, live performances, and musical composition workshops.",
+        images: [
+            {src: "music.jpg", desc: "Club members performing a musical piece at a college event."}
+        ]
+    },
+    "Anti Drug Cell": {
+        intro: "Anti-Drug Cell - Promoting Awareness and Prevention: The Anti-Drug Cell is dedicated to creating a drug-free environment on campus by raising awareness about the harmful effects of drug abuse and preventing students from falling into the trap of addiction. The cell actively works to educate students, faculty, and staff about the dangers of substance abuse and encourages healthy, drug-free lifestyles. Its primary goal is to promote a safe and healthy academic environment where all members can focus on their personal and academic growth without the influence of drugs or alcohol. The Anti-Drug Cell organizes various awareness programs, workshops, and campaigns to highlight the negative consequences of drug use, while also providing information on support and rehabilitation services for those who may be struggling with addiction. The cell collaborates with local organizations and health professionals to conduct seminars, counseling sessions, and other interventions that promote mental health and well-being. Additionally, the cell plays a key role in offering counseling services to students who need help with drug-related issues and guiding them towards recovery programs. It also monitors and takes appropriate actions when any instances of drug abuse are reported within the campus, ensuring that swift measures are taken to address the situation. The Anti-Drug Cell is an essential part of the institution’s commitment to maintaining a safe, supportive, and drug-free educational environment for everyone.",
+        activities: "Regular dance workshops, cultural festival performances, and choreography sessions.",
+        images: [
+            {src: "dance.jpg", desc: "Students showcasing their talent during a dance competition."}
+        ]
+    },
+    "Energy Conservation Cell": {
+        intro: "Energy Conservation Cell - Promoting Sustainable Energy Use: The Energy Conservation Cell is committed to fostering a sustainable campus by promoting energy conservation and efficient usage of resources. The cell focuses on educating students, staff, and faculty about the importance of reducing energy consumption and adopting eco-friendly practices. Its primary objective is to implement energy-saving initiatives that contribute to a greener and more sustainable environment. The Energy Conservation Cell encourages the campus community to embrace renewable energy sources, reduce electricity usage, and adopt energy-efficient technologies. Initiatives like campus-wide solar power projects, energy-efficient lighting systems, and awareness programs on reducing energy consumption are some of the key activities undertaken by the cell. The cell also conducts workshops and campaigns to spread awareness about the benefits of energy conservation, aiming to inspire individuals to make energy-conscious decisions in their daily lives. Additionally, the Energy Conservation Cell works in collaboration with local and national organizations to promote energy-saving technologies and practices. By integrating energy-efficient solutions into the college infrastructure and daily operations, the cell strives to create a sustainable campus that not only reduces its carbon footprint but also serves as a model for environmental responsibility. Through ongoing efforts and educational initiatives, the Energy Conservation Cell plays a crucial role in cultivating a culture of energy conservation and environmental stewardship within the college community.",
+        activities: "Community service, meditation sessions, and awareness programs.",
+        images: [
+            {src: "harmony.jpg", desc: "Students participating in a harmony event."}
+        ]
+    },
+    "UNO Celebrations Cell": {
+        intro: "UNO Celebrations Cell - Fostering Global Awareness and Unity: The UNO Celebrations Cell is dedicated to promoting global awareness, peace, and unity by celebrating significant events observed by the United Nations. This cell organizes various activities and events in line with the United Nations' initiatives, such as World Peace Day, Human Rights Day, and Environmental Sustainability Day, among others. The cell aims to educate students about global issues, the role of the United Nations in addressing them, and the importance of collective efforts towards achieving a sustainable and peaceful world. Through seminars, workshops, awareness campaigns, and cultural events, the UNO Celebrations Cell encourages active participation and creates opportunities for students to engage with topics such as international peace, human rights, social justice, and environmental conservation. The cell fosters a spirit of global citizenship and empowers students to contribute positively to the world around them. Additionally, the cell collaborates with various organizations and experts to bring a global perspective to campus discussions, allowing students to explore solutions to current global challenges. By celebrating the values upheld by the United Nations, the UNO Celebrations Cell seeks to inspire a generation of responsible, informed, and active global citizens.",
+        activities: "UNO Cell along with Department of Commerce conducted a valedictory ceremony for the event Vital Bites - The Art of Nutritious Cooking. The event was conducted to celebrate World Health Day. The chief guest for the event was Dr. RAJINY CHANOLIAN, Assistant Professor, PG and Research Department of Home Science, Kanchi Mamunivar Govt. Institute for Post Graduate Studies. The prizes for the winners of the competition conducted on 4th April were given.",
+        images: [
+            {src: "uno1.jpeg"},{src: "uno2.jpeg"}]
+    },
+    "Rain Water Harvesting Cell": {
+        intro: "Rain Water Harvesting Cell - Conserving Water, Securing Future: The Rain Water Harvesting Cell is committed to promoting sustainable water conservation practices on campus and in the surrounding community. The cell focuses on raising awareness about the importance of rainwater harvesting as a vital tool for addressing water scarcity and ensuring a sustainable water supply. Through workshops, seminars, and hands-on projects, the cell educates students and faculty about the benefits of rainwater harvesting, such as reducing dependency on groundwater, replenishing water tables, and providing a clean source of water for non-potable uses like irrigation and landscaping. The cell also works on implementing rainwater harvesting systems within the campus, demonstrating practical solutions for water conservation. By promoting eco-friendly methods, the Rain Water Harvesting Cell plays a crucial role in encouraging responsible water usage, helping to mitigate water shortages, and contributing to the global movement towards sustainability. Through collaborative efforts with environmental organizations and experts, the cell aims to create a long-term impact, ensuring that future generations can enjoy a balanced, healthy environment.",
+        activities: "Seminars, debates, and awareness campaigns on rights and justice.",
+        images: [
+            {src: "legal.jpg", desc: "Club members conducting a legal rights seminar."}
+        ]
+    }
+};
+
+function showItems() {
+    let itemsList = document.getElementById("itemsList");
+    itemsList.innerHTML = "<h3>CELLS</h3>";
+    Object.keys(clubs).forEach(item => {
+        let button = document.createElement("button");
+        button.innerText = item;
+        button.className = "sidebar-accordion"; // Updated class name
+        button.onclick = function() { showContent(item); };
+        itemsList.appendChild(button);
+    });
+}
+
+
+function showContent(item) {
+    let contentDisplay = document.getElementById("contentDisplay");
+    let club = clubs[item];
+
+    let imagesHtml = (club.images || []).map(img => 
+    `<div class="activity-img-container">
+        <img src="${img.src}" alt="Activity Image" class="activity-img">
+        
+    </div>`
+).join("");
+
+
+    // Clear only the content section, not the sidebar
+    contentDisplay.innerHTML = "";
+
+    contentDisplay.innerHTML = `
+        <h2>${item}</h2>
+        <button class="content-accordion">Introduction</button>
+        <div class="panel intro" style="display: none;">${club.intro}</div>
+        <button class="content-accordion">Activities</button>
+        <div class="panel activities" style="display: none;">
+            <p>${club.activities}</p>
+            ${imagesHtml}
+        </div>
+    `;
+    
+    setupContentAccordion();
+}
+
+
+
+
+
+function setupContentAccordion() {
+    let acc = document.getElementsByClassName("content-accordion");
+    for (let i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            let panel = this.nextElementSibling;
+            
+            if (panel.classList.contains("activities")) {
+                panel.style.display = panel.style.display === "flex" ? "none" : "flex"; 
+            } else {
+                panel.style.display = panel.style.display === "block" ? "none" : "block";
+            }
+        });
+    }
+}
+
+
+        showItems();
+    </script>
+</body>
+</html>

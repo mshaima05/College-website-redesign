@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secretary & Principal Message</title>
+    <style>
+        /* Reset styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Merriweather', serif;
+            
+            color: #2c3e50;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        /* Header section */
+        .header {
+            text-align: center;
+            padding: 10px;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: #ffffff;
+            
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .header h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #ffffff;
+        }
+
+        /* Profile section */
+        .profile {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+            padding: 30px 50px;
+        }
+
+        .profile img {
+            flex: 1;
+            max-width: 200px;
+            border-radius: 50%;
+            border: 6px solid #4cc3bb;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+        }
+
+        .profile-info {
+            flex: 2;
+            text-align: left;
+        }
+
+        .profile-info h2 {
+            font-size: 2.4rem;
+            color: #1f2833;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            font-size: 1.2rem;
+            color: #333333;
+            margin-top: 10px;
+        }
+
+        /* Message section */
+        .message {
+            padding: 40px;
+            background: #f9f9f9;
+            border-left: 8px solid #4cc3bb;
+            border-radius: 5px;
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .message h3 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #1f2833;
+        }
+
+        .message p {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .highlight {
+
+            font-weight: bold;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: #ffffff;
+        }
+
+        .footer p {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .footer strong {
+            color: #a8dadc;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile img {
+                margin-bottom: 15px;
+            }
+
+            .message {
+                padding: 20px;
+            }
+
+            .message h3 {
+                font-size: 1.8rem;
+            }
+
+            .message p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Button for decorative effect */
+        .explore-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 20px 0;
+            font-size: 1rem;
+            text-transform: uppercase;
+            background-color: #1f2833;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .explore-btn:hover {
+            background-color: #4cc3bb;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <h1>Welcome Message</h1>
+        <h2>From the Secretary & Principal</h2>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile">
+        <img src="https://idhayapdy.ac.in/media/images/secretary2.JPG" alt="Secretary Image">
+        <div class="profile-info">
+            <h2>Rev. Sr. Dr. A. Fathima, Ph.D.</h2>
+            <p>Secretary & Principal of Idhaya College</p>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="message">
+        <h3>Empowering Young Minds</h3>
+        <p>
+            The <span class="highlight">Franciscan Sisters</span> of the ‘Immaculate Heart of Mary’ Congregation have always prioritized education as a pathway to liberation. Idhaya College of Arts and Science, Puducherry, reflects this commitment by offering holistic education that develops sound minds and ethical values.
+        </p>
+        <p>
+            Our goal is to inspire young women to thrive in a <span class="highlight">challenging and dynamic world</span>, equipped with strong academic foundations and spiritual growth. By nurturing leadership, critical thinking, and integrity, we prepare students to meet future challenges.
+        </p>
+        <p>
+            Excellence in education is our legacy. We adopt innovative teaching methodologies and foster an inclusive atmosphere that motivates students to exceed their potential. Recognitions, awards, and alumni success speak to our enduring impact on the community.
+        </p>
+        <p>
+            With heartfelt blessings, I encourage every student to believe in their innate abilities, pursue their aspirations with passion, and contribute positively to society.
+        </p>
+        <a href="#" class="explore-btn">Learn More About Us</a>
+    </section>
+
+    <!-- Footer -->
+    
+</div>
+
+</body>
+</html>

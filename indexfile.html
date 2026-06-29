@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idhaya College of Arts and Science for Women</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Source Sans Pro', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+
+
+
+        body {
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #1f2833;
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-logo img {
+            height: 100px;
+            border-radius: 5px;
+        }
+
+        .header-logo strong {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .header-top a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 1rem;
+        }
+
+        nav {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            background-color: #0b0c10;
+            padding: 12px 0;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+        }
+        nav ul li {
+    display: flex;
+    align-items: center;
+    height: 50px; 
+}
+
+        nav li {
+            position: relative;
+        }
+
+    nav li a {
+    padding: 10px 15px; 
+    display: inline-block;
+}
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 10px 15px;
+            position: relative;
+            display: inline-block;
+            border-radius: 4px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        nav a:hover {
+            color: #66fcf1;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: #66fcf1;
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease-in-out;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #1f2833;
+            width: auto;
+            min-width: 180px;
+            padding: 10px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            opacity: 0;
+            visibility: hidden;
+            
+  z-index: 1001;
+        }
+
+        nav li:hover .dropdown {
+            display: block;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dropdown a {
+            color: white;
+            padding: 8px 20px;
+            text-align: left;
+            white-space: nowrap;
+            display: block;
+            border-radius: 4px;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .dropdown a:hover {
+            background-color: #0b0c10;
+            font-weight: 600;
+        }
+
+        
+
+        .content-section {
+    padding: 40px 20px;
+    text-align: center;
+    animation: fadeInDown 1.5s ease;
+}
+
+.content-section h2 {
+    background-color: #1f2833;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    width: 80%;
+    max-width: 800px;
+    padding: 15px;
+    display: inline-block;
+    border-radius: 10px;
+    margin: 0 auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    animation: bounceIn 2s ease;
+}
+
+.slider-container {
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;  
+    padding: 0 15px; 
+    margin: 0 auto; 
+}
+
+.grid-wrapper {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: max-content;
+}
+
+.grid-container {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 30px;
+    padding-left: 0;  
+    margin-left: 0;
+}
+
+
+
+.grid-item {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    cursor: pointer;
+    flex: 0 0 auto;
+    width: 280px; 
+}
+
+.grid-item h3 {
+    color: #45a29e;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+.grid-item p{
+    color:#0b0c10;
+}
+.arrow {
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    font-size: 2rem;
+    padding: 10px;
+    border-radius: 50%;
+    border: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 10;
+}
+
+.left {
+    left: 10px;
+}
+
+.right {
+    right: 10px;
+}
+
+
+footer {
+            background-color: #1f2833;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 1.2rem;
+            border-top: 2px solid #45a29e;
+        }
+
+        .college-name {
+            display: flex;
+            flex-direction: column;
+            font-family: 'Merriweather', serif;
+        }
+
+        .social-button,
+        .phone-icon {
+            background-color: #1f2833;
+            color: white;
+            padding: 15px;
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-button:hover,
+        .phone-icon:hover {
+            background-color: #0b0c10;
+        }
+
+        .section {
+            padding: 20px;
+        }
+
+        .header {
+            background-color: #1f2833;
+            color: white;
+            text-align: center;
+            padding: 10px 20px;
+            height: auto;
+            max-width: 1000px;
+            margin: 20px auto;
+            border-radius: 10px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            animation: bounceIn 2s ease;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .main-content h1 {
+            color: #1f2833;
+            font-size: larger;
+        }
+
+        .box {
+            flex: 1 1 300px;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .box img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transform: scale(0.9);
+            transition: transform 0.5s;
+        }
+
+        .box img:hover {
+            transform: scale(1);
+        }
+
+        .box h3 {
+            margin: 10px 0;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .box p {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .box button {
+            border: none;
+            outline: none;
+            background-color: #45a29e;
+            color: white;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .box button:hover {
+            background-color: #66fcf1;
+        }
+
+        .box button:focus {
+            outline: none;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+
+            0%,
+            20%,
+            40%,
+            60%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+      <style>
+        
+    
+
+        .logo {
+            max-height: 100px;
+            width: auto;
+        }
+        .icons {
+            display: flex;
+            flex-direction: row;
+            justify-content: end;
+           
+        }
+        ul {
+            margin-bottom: 0;
+            padding-left: 0;
+        }
+        .menu-toggle {
+    display: none;
+    font-size: 24px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+        position: absolute;
+        top: 15px;
+        right: 20px;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #0b0c10;
+        text-align: center;
+        padding: 15px 0;
+    }
+    .social-icons a {
+        font-size: 0.9rem; 
+    }
+    .nav-active {
+        display: flex;
+        
+    }
+    
+}
+@media (max-width: 768px) {
+    header {
+        padding: 10px 15px; 
+    }
+}
+
+@media (max-width: 768px) {
+    .header-top {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-logo {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    
+    .header-logo img {
+        height: 35px; 
+    }
+
+
+
+    .header-logo strong {
+        font-size: 0.6rem; 
+    }
+}
+@media (max-width: 768px) {
+    .dropdown {
+        position: relative;
+        display: none;
+        width: 100%;
+        background: #1f2833;
+    }
+
+    .dropdown a {
+        font-size: 0.75rem; 
+        padding: 5px 10px; 
+    }
+
+    .dropdown-active {
+        display: block;
+    }
+    nav a {
+        font-size: 0.85rem; 
+        padding: 8px 10px; 
+    }
+}
+@media (max-width: 500px){
+    .head{
+        font-size:small !important;
+    }
+    .sub{
+        font-size:8px;
+    }
+    .menu-toggle  {
+        top: 140px;
+        left: 20px;
+        right: auto;
+    }
+    nav{
+        display:none;
+    }
+}
+        
+    </style>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .stats-container {
+
+            color: #fff;
+            padding: 50px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .stats-wrapper {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+        .stat-box {
+            background-color: #1f2833;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: scale(1.05);
+            background-color: #283748;
+        }
+
+        .stat-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #66fcf1;
+        }
+
+        @media (max-width: 768px) {
+            .stats-wrapper {
+                grid-template-columns: repeat(2, 1fr);
+                
+            }
+            
+        }
+
+        @media (max-width: 480px) {
+            .stats-wrapper {
+                grid-template-columns: 1fr;
+                
+            }
+        }
+        
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Roboto", sans-serif;
+            background-color: #f4f7fc;
+            color: #ffffff;
+            line-height: 1.8;
+        }
+
+        h1,
+        h2,
+        p {
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+    
+        .hero {
+
+            color: rgb(0, 0, 0);
+            text-align: center;
+            padding: 20px 20px;
+            
+        }
+
+        .hero img {
+            width: 200px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin: 0 auto;
+            max-width: 700px;
+        }
+
+        
+        .content {
+            max-width: 1100px;
+            margin: -20px auto 30px;
+            background: #56799d;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .content h2 {
+            font-size: 2rem;
+            color: #011327;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #86c5da;
+            display: inline-block;
+        }
+
+        .content p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        
+        footer {
+            background: #1f2833;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .content h2 {
+                font-size: 1.8rem;
+            }
+
+            .content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <style>
+        
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap');
+
+        
+        .about-section {
+            padding: 40px 20px;
+            text-align: center;
+            background: linear-gradient(120deg, #f0e4e4, #d4d9e1, #b1c0c4);
+            background-size: 200% 200%;
+            animation: gradientMove 6s ease infinite;
+        }
+
+        
+        .fihm-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #003f5c;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-logo-container img {
+            margin-bottom: 20px;
+            width: 220px;
+            height: auto;
+        }
+
+        .about-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 20px 0 30px;
+        }
+
+        .stat-boxe {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-boxe:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-boxe h3 {
+            font-size: 1.8rem;
+            color: #003f5c;
+            margin-bottom: 5px;
+        }
+
+        .stat-boxe p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .about-text-wrapper {
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .about-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #003f5c;
+            margin-bottom: 10px;
+        }
+
+        .about-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .highlight {
+            background: #eaf7ff;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight i {
+            font-size: 1.5rem;
+            color: #003f5c;
+            margin-bottom: 10px;
+        }
+
+        .highlight h4 {
+            color: #011327;
+        }
+
+        .highlight p {
+            color: #0b0c10;
+        }
+
+        .learn-more-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            color: #fff;
+            background: #003f5c;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .learn-more-btn:hover {
+            background: #002533;
+        }
+
+        .logo {
+            max-height: 100px;
+            width: auto;
+        }
+        .icons {
+            display: flex;
+            flex-direction: row;
+            justify-content: end;
+           
+        }
+        ul {
+            margin-bottom: 0;
+            padding-left: 0;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .containerx {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  flex-wrap: wrap; 
+}
+
+.sidebarx {
+  background-color: #0b0c10;
+  color: #1f2833;
+  padding: 20px;
+  width: 20%;  
+  flex: 1 1 20%; 
+}
+
+.contentx {
+  background-color: #f9f9f9;
+  padding: 20px;
+  width: 80%; 
+  flex: 1 1 80%; 
+}
+
+@media (max-width: 768px) { 
+  .containerx {
+    flex-direction: column; 
+  }
+
+  .sidebarx {
+    width: 100%; 
+    margin-bottom: 20px; 
+  }
+
+  .contentx {
+    width: 100%; 
+  }
+
+  .dynamic-header h1 {
+    font-size: 28px; 
+  }
+}
+
+@media (max-width: 480px) { 
+  .sidebarx {
+    width: 100%; 
+    padding: 10px; 
+  }
+
+  .contentx {
+    width: 100%; 
+    padding: 10px; 
+  }
+
+  .dynamic-header h1 {
+    font-size: 24px; 
+  }
+
+  .sidebarx a {
+    font-size: 14px; 
+  }
+
+  .cardx {
+    padding: 15px; 
+  }
+
+  .back-to-top {
+    padding: 10px; 
+  }
+}
+
+    .sidebarx a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      margin: 10px 0;
+      font-size: 16px;
+      padding: 10px;
+      border-radius: 5px;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .sidebarx a:hover {
+  transform: perspective(300px) rotateY(15deg);
+  background: linear-gradient(45deg, #66fcf1, #1f2833);
+  color: black;
+  transition: transform 0.3s ease-in-out;
+}
+
+.dynamic-header {
+  text-align: center;
+  background: linear-gradient(45deg,#1f2833, #4cc3bb, #1f2833);
+  color: white;
+  padding: 10px;
+  margin-bottom: 20px;
+  
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dynamic-header h1 {
+  font-size: 34px;
+  margin: 0;
+}
+
+
+
+
+    .contentx {
+      background-color: #f9f9f9;
+      padding: 20px;
+      width: 80%;
+    }
+
+    .contentx h2 {
+      color: #1b1b56;
+    }
+
+    .contentx p {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    blockquote {
+      font-style: italic;
+      margin: 20px 0;
+      padding: 15px;
+      background-color: #eee9e9;
+      color:#0b0c10;
+      border-left: 5px solid #66fcf1;
+    }
+
+    .cardx {
+      background-color: white;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .cardx:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .cardx h3 {
+      color: #1b1b56;
+    }
+
+    .cardx p {
+      margin: 10px 0;
+      color:#011327
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #1f2833;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      padding: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      display: none;
+      transition: transform 0.3s;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px);
+    }
+    .dynamic-body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#vision, #mission {
+    background: #f7fafd; 
+    padding: 35px 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+    text-align: left;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#vision:hover, #mission:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+}
+
+#vision h2{
+    color: #1b1b56;
+}
+#mission h2 {
+    color: #1b1b56;
+}
+#vision ul, #mission ul {
+    list-style: none;
+    padding-left: 0;
+    margin-left: 20px;
+}
+
+#vision li, #mission li {
+    position: relative;
+    padding: 12px 25px;
+    margin-bottom: 15px;
+    border-left: 5px solid #00bcd4;
+    background: #ffffff;
+    border-radius: 8px;
+    color: #233044;
+    transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
+    line-height: 1.6;
+}
+
+#vision li:hover, #mission li:hover {
+    background: #e8f7f7;
+    border-color: #003f5c;
+    transform: translateX(5px);
+}
+
+#vision li:before, #mission li:before {
+    content: "✓";
+    color: #00bcd4;
+    font-weight: bold;
+    position: absolute;
+    left: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+}
+
+#vision p, #mission p {
+    color: #404a59;
+    font-size: 1.2rem;
+    margin: 20px 0;
+    text-align: left;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+#vision a, #mission a {
+    color: #00bcd4;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease-in-out;
+}
+
+#vision a:hover, #mission a:hover {
+    color:#00796b;
+    text-decoration: underline;
+}
+
+.enhanced-banner {
+  position: relative;
+  height: 450px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  z-index: 1; 
+
+
+}
+
+.enhanced-banner::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 31, 63, 0.2), rgba(0, 185, 185, 0.2));
+  z-index: 1;
+  backdrop-filter: brightness(0.95);
+}
+
+.banner-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%; width: 100%;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.banner-content {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 185, 185, 0.6);
+  transition: transform 0.5s ease;
+  z-index: 3;
+}
+
+.border-glow {
+  border: 2px solid rgba(0, 185, 185, 0.5);
+}
+
+.banner-heading {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6), 0 0 10px #00b9b9;
+}
+
+.banner-subtext {
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: #e0f7fa;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animated-heading {
+  animation: fadeInUp 1s ease forwards;
+}
+
+.animated-subtext {
+  animation: fadeInUp 1.5s ease forwards;
+}
+
+@keyframes zoomIn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.enhanced-banner {
+  animation: zoomIn 15s ease-in-out infinite;
+}
+
+    </style>
+    
+
+</head>
+
+<body>
+
+    <header>
+        <div class="row">
+            <div>
+            </div>
+            <img class="col-md-2 col-4 logo" src="th-removebg-preview.png" alt="College Logo">
+            <div class="col-md-7 col-8">
+                <div class="college-name">
+                    <span class="head" style="font-size: larger"><strong>IDHAYA COLLEGE OF ARTS AND SCIENCE FOR WOMEN</strong></span>
+                    <span class="sub" style="font-size: x-small">(Affiliated to Pondicherry University, Recognized with 2(f) status
+                        by UGC)</span>
+                    <span class="sub" style="font-size: x-small">(Run by Franciscan Sisters of Immaculate Heart of Mary Congregation,
+                        Puducherry)</span>
+                    <span class="sub" style="font-size: x-small;">Pakkamudayanpet, Puducherry - 605008.</span>
+                </div>
+            </div>
+            <div class="col-md-3 icons">
+                <a href="https://www.youtube.com/@idhayacollegepuducherry" target="_blank"
+                    class="social-button" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.instagram.com/idhayacollegepondy" target="_blank"
+                    class="social-button" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/idhayapdy" target="_blank" class="social-button"
+                    title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="tel:+1234567890" class="social-button" title="Call Us">
+                    <i class="fas fa-phone-alt"></i>
+                </a>
+            </div>
+        </div>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <script>
+            function toggleMenu() {
+                document.querySelector("nav ul").classList.toggle("nav-active");
+                document.querySelector("nav").classList.toggle("nav-active");
+            }
+        
+            document.querySelectorAll("nav li > a").forEach(item => {
+                item.addEventListener("click", function() {
+                    let dropdown = this.nextElementSibling;
+                    if (dropdown && dropdown.classList.contains("dropdown")) {
+                        dropdown.classList.toggle("dropdown-active");
+                    }
+                });
+            });
+        </script>
+        <nav>
+            <ul>
+                <li><a href="#" id="home-link">Home</a></li>
+
+                <li><a href="#">About</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item" data-content="about-fihm">FIHM Pondicherry</a>
+                        <a href="#" class="dropdown-item" data-content="about-college">About College</a>
+                        <a href="#" class="dropdown-item" data-content="vision-mission">Vision & Mission</a>
+                        <a href="#" class="dropdown-item" data-content="founder-message">Founder Message</a>
+                        <a href="#" class="dropdown-item" data-content="secretary-message">Secretary & Principal Message</a>
+                        
+
+                    </div>
+                </li>
+
+                <li><a href="#">Academics</a>
+                    <div class="dropdown">
+                        <a target="_blank" href="https://www.pondiuni.edu.in/syllabus/">Syllabus</a>
+                        <a href="#" class="dropdown-item" data-content="rules-regulations">Guidelines</a>
+                        <a href="#" class="dropdown-item" data-content="exam-cell">Exam Cell</a>                 
+                        <a href="#" class="dropdown-item" data-content="exam"> Exam Guidelines</a>
+                        <a href="#" class="dropdown-item" data-content="rank">University Rankholders</a>
+                        <a href="#" class="dropdown-item" data-content="s">Scholarships</a>
+                    </div>
+                </li>
+                <li>
+                    <a href="#">Admissions</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item" data-content="courses-offered">Courses Offered</a>
+                        <a href="https://idhayapdy.ac.in/media/files/Idhaya_UGC_2fStatus.pdf">UGC 2F-Status</a>
+                        <a href="https://idhayapdy.ac.in/media/files/Idhaya_University_Affiliation_2021-22.pdf">Affiliation Details</a>
+                        <a href="#" class="dropdown-item" data-content="el">Admission Eligibility</a>
+                        <a href="#" class="dropdown-item" data-content="adm-pro">Admission Procedure</a>
+                        <a href="#" class="dropdown-item" data-content="app">Application form</a>
+                        <a href="https://idhayapdy.ac.in/media/files/Idhaya_College_Profile_2023-24.pdf">College Profile</a>
+
+                    </div>
+                </li>
+                <li>
+                    <a href="#">Departments</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item" data-content="cs">Computer Science</a>
+                        <a href="#" class="dropdown-item" data-content="bca">Computer Applications</a>
+                        <a href="#" class="dropdown-item" data-content="com">Commerce</a>
+                        <a href="#" class="dropdown-item" data-content="cor">Corporate Secretaryship</a>
+                        <a href="#" class="dropdown-item" data-content="bio">Biochemistry</a>
+                        <a href="#" class="dropdown-item" data-content="department-english">English</a>
+                        <a href="#" class="dropdown-item" data-content="phy">Physics</a>
+                        <a href="#" class="dropdown-item" data-content="mat">Mathematics</a>
+                        <a href="#" class="dropdown-item" data-content="lang">Language</a>
+                    </div>
+                </li>
+                <li><a href="#">Campus Life</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item" data-content="spo">Sports</a>
+                        <a href="#" class="dropdown-item" data-content="sem">Seminars</a>
+                        <a href="#" class="dropdown-item" data-content="wor">Workshops</a>
+                        <a href="#" class="dropdown-item" data-content="add">Value Added Courses</a>
+                        <a href="#" class="dropdown-item" data-content="club">Students' Clubs</a>
+                        <a href="#" class="dropdown-item" data-content="hub">Students' Hubs</a>
+                        <a href="#" class="dropdown-item" data-content="cell">Students' Cells</a>
+
+                    </div>
+                </li>
+                <li><a href="#">Achievements</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item" data-content="achi"> Achievements of Idhaya</a>
+                    </div></li>
+                <li><a href="#">Facilities</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item" data-content="tran">Transport</a>
+                        <a href="#" class="dropdown-item" data-content="hos">Hostel</a>
+                        <a href="#" class="dropdown-item" data-content="labo">Laboratories</a>
+                        <a href="#" class="dropdown-item" data-content="lib">Library</a>
+                        <a href="#" class="dropdown-item" data-content="med">Medical Room</a>
+                        <a href="#" class="dropdown-item" data-content="audi">Auditorium</a>
+                        <a href="#" class="dropdown-item" data-content="ane">Other Amenities</a>
+                    </div>
+                </li>
+                <li><a href="#">Placement</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-item" data-content="placement"> Placement Highlights</a>
+                </div></li>
+                <li><a href="#">Alumni</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item" data-content="alumni"> Idhaya Alumni</a>
+                    </div></li>
+                
+            
+        
+                <li><a href="#">Gallery</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item" data-content="gal"> Idhaya Gallery</a>
+                        
+                    </div>
+                </li>
+                <li><a href="commonlogin.html">Login</a>
+                    
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <div class="iframe-container">
+        <iframe id="iframe-content" src="" frameborder="0" style="width: 100%; height: 80vh; display: none;"></iframe>
+    </div>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const iframe = document.getElementById('iframe-content');
+            const mainContent = document.getElementById('main-content'); 
+    
+            document.querySelectorAll(".dropdown-item").forEach(item => {
+                item.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    const contentKey = this.getAttribute("data-content");
+    
+                    if (contentKey === "secretary-message") {
+                        iframe.src = "sec.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none";  
+                    }
+                
+                    else if(contentKey==="placement"){
+                        iframe.src = "placement2.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="app"){
+                        iframe.src = "application.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="wor"){
+                        iframe.src = "workshopfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="hub"){
+                        iframe.src = "hubsfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="cell"){
+                        iframe.src = "cellsfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="add"){
+                        iframe.src = "addonfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="spo"){
+                        iframe.src = "sports.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="about-fihm"){
+                        iframe.src = "aboutfihm.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="sem"){
+                        iframe.src = "seminar.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="club"){
+                        iframe.src = "clubsdup.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="gal"){
+                        iframe.src = "gallery.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="ane"){
+                        iframe.src = "ane.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="audi"){
+                        iframe.src = "auditorium.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="tran"){
+                        iframe.src = "trfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="hos"){
+                        iframe.src = "hosfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="lib"){
+                        iframe.src = "lib.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="med"){
+                        iframe.src = "medi.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="achi"){
+                        iframe.src = "ach1.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="labo"){
+                        iframe.src = "labbbb.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="alumni"){
+                        iframe.src = "alumni.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="exam"){
+                        iframe.src = "examinationfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="founder-message"){
+                        iframe.src = "founder.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="vision-mission"){
+                        iframe.src = "vmi2final.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }  
+                    else if(contentKey==="about-college"){
+                        iframe.src = "aboutclg.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }  
+                    else if(contentKey==="department-english"){
+                        iframe.src = "engfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }   
+                    else if(contentKey==="rules-regulations"){
+                        iframe.src = "rules and regulation.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="courses-offered"){
+                        iframe.src = "courses2.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }  
+                    else if(contentKey==="exam-cell"){
+                        iframe.src = "exam cell.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }   
+                    else if(contentKey==="adm-pro"){
+                        iframe.src = "adm1.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }  
+                    else if(contentKey==="s"){
+                        iframe.src = "scholarship.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }  
+                    else if(contentKey==="el"){
+                        iframe.src = "el.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }  
+                    else if(contentKey==="rank"){
+                        iframe.src = "rank3.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="cs"){
+                        iframe.src = "compudup.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }  
+                    else if(contentKey==="com"){
+                        iframe.src = "commfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="cor"){
+                        iframe.src = "corpfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }  
+                    else if(contentKey==="bio"){
+                        iframe.src = "biofinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }  
+                    else if(contentKey==="phy"){
+                        iframe.src = "phyfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }  
+                    else if(contentKey==="mat"){
+                        iframe.src = "mathfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }
+                    else if(contentKey==="bca"){
+                        iframe.src = "bcafinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    } 
+                    else if(contentKey==="lang"){
+                        iframe.src = "langfinal.html"; 
+                        iframe.style.display = "block";       
+                        mainContent.style.display = "none"; 
+                    }   
+                        else {
+                        iframe.style.display = "none";       
+                        mainContent.style.display = "block"; 
+                    }
+                    
+                });
+            });
+        });
+    </script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            
+            const dynamicContent = document.getElementById("dynamic-content");
+
+            document.querySelectorAll(".dropdown-item").forEach(item => {
+                item.addEventListener("click", function (e) {
+                    e.preventDefault(); 
+                    const contentKey = this.getAttribute("data-content");
+                    if(contentKey!== "app"||"sem"||"spo"||"club"||"gal"||"ane"||"tran"||"audi"||"hos"||"lib"||"med"||"achi"||"labo"||"alumni"||"placement"||"lang"||"bca"||"phy"||"mat"||"bio"||"cor"||"com"||"cs"||"rank"||"el"||"s"||"adm-pro"||"exam-cell"||"secretary-message"||"founder-message"||"vision-mission"||"about-college"||"about-fihm"||"department-english"||"rules-regulations"||"courses-offered"){
+                    if(contentMap[contentKey]) {
+                        dynamicContent.innerHTML = contentMap[contentKey];
+                    } else {
+                        dynamicContent.innerHTML = `<h2>Content Not Found</h2>`;
+                    }
+                }
+                });
+            });
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+    const homeLink = document.getElementById("home-link");
+    const iframe = document.getElementById("iframe-content");
+    const mainContent = document.getElementById("main-content");
+
+    homeLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        iframe.style.display = "none";
+        mainContent.style.display = "block";
+    });
+});
+
+    </script>
+    
+    
+<div id="dynamic-content"></div>
+
+
+
+    <div id="dynamic-content" class="main-section">
+
+        <div id="main-content">
+
+            <div id="mainBannerCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                <div class="carousel-inner">
+              
+                  <!-- Slide 1 -->
+                  <div class="carousel-item active">
+                    <div class="enhanced-banner" style="background-image: url('https://idhayapdy.ac.in/media/images/Idhaya_front_view.jpg');">
+                      <div class="banner-overlay">
+                        <div class="banner-content border-glow">
+                          <h1 class="banner-heading animated-heading">Welcome to Idhaya College</h1>
+                          <p class="banner-subtext animated-subtext">Empowering Women Through Knowledge</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+              
+                  <!-- Slide 2 -->
+                  <div class="carousel-item">
+                    <div class="enhanced-banner" style="background-image: url('https://idhayapdy.ac.in/cms/web/upload/gallery/front/4657213-3190ab77-4115-4bb4-a4ab-b13b71fcd226.jpg');">
+                      <div class="banner-overlay">
+                        <div class="banner-content border-glow">
+                          <h1 class="banner-heading animated-heading">Where Dreams Take Shape</h1>
+                          <p class="banner-subtext animated-subtext">A Legacy of Learning and Leadership</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+              
+                  <!-- Slide 3 -->
+                  <div class="carousel-item">
+                    <div class="enhanced-banner" style="background-image: url('https://idhayapdy.ac.in/cms/web/upload/gallery/front/8457964-Untitled-1_11zon.jpg');">
+                      <div class="banner-overlay">
+                        <div class="banner-content border-glow">
+                          <h1 class="banner-heading animated-heading">Inspiring Futures</h1>
+                          <p class="banner-subtext animated-subtext">Join Our Journey of Excellence</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+              
+                </div>
+              </div>
+              
+              
+              
+            
+        <section class="section">
+            <header class="header">
+                <div class="header-content">
+                    <h1>Welcome to Idhaya College</h1>
+                </div>
+            </header>
+            <section class="main-content">
+                <div class="box">
+                    <img src="https://i.ytimg.com/vi/tFeIP5SD18g/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGCUgIyh_MA8=&rs=AOn4CLBAZxIRep9O3-xKm8C3yXPVCMIr9w"
+                        alt="Idhaya College Front View" width="500" height="225" />
+                    <h1>IDHAYA COLLEGE</h1>
+                    <p>Idhaya College of Arts and Science for Women, Puducherry is affiliated to Pondicherry University.
+                        It was started by the Franciscan Sisters of the Immaculate Congregation and had its inception in
+                        the year 2004.</p>
+                </div>
+                <div class="box">
+                    <img src="https://idhayapdy.ac.in/media/images/Idhaya_front_view.jpg" alt="About Idhaya College"
+                        width="500" height="200" />
+                    <h1>ABOUT US</h1>
+                    <p>It was formed solely for women and caters to the needs of the rural, backward, and marginalized
+                        womenfolk. It is indeed another milestone in the history of the Immaculate Congregation.</p>
+                    <p>The motto of the college is <strong>"Arise and Shine"</strong>, which aims in moulding the youth
+                        to become strong and vibrant and to be the agent of change for better living.</p>
+                </div>
+                <div class="box">
+                    <img src="https://th.bing.com/th/id/OIP.NZnhksihaUdE_wHQO1o3ygHaE1?w=221&h=180&c=7&r=0&o=5&dpr=1.4&pid=1.7"
+                        alt="Rev. Sr. Dr. A. Fathima, Ph.D." width="500" height="225" />
+                    <h4 style="color:#283748; font-size: larger;">Rev. Sr. Dr. A. Fathima, Ph.D.</h4>
+                    <p>Secretary & Principal</p>
+                    <button onclick="window.location.href='sec.html'">View Message</button>
+                </div>
+            </section>
+        </section>
+        <br>
+        <br>
+        <br>
+        <div class="stats-container">
+            <div class="stats-wrapper">
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="stat-title">PG PROGRAMS</div>
+                    <div class="stat-number" id="pg-programs">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-title">ALUMNAE</div>
+                    <div class="stat-number" id="ALUMINI">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="stat-title">ACADEMIC STAFF</div>
+                    <div class="stat-number" id="academic-staff">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                    <div class="stat-title">STUDENTS</div>
+                    <div class="stat-number" id="students">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-university"></i></div>
+                    <div class="stat-title">UG PROGRAMS</div>
+                    <div class="stat-number" id="ug-programs">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+                    <div class="stat-title">FACULTY WITH PhD</div>
+                    <div class="stat-number" id="faculty-phd">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="stat-title">ADMINISTRATIVE STAFF</div>
+                    <div class="stat-number" id="admin-staff">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-flask"></i></div>
+                    <div class="stat-title">RESEARCH PROJECTS</div>
+                    <div class="stat-number" id="research-project">0</div>
+                </div>
+            </div>
+        </div>
+        <script>
+            function animateNumber(id, start, end, duration) {
+                const element = document.getElementById(id);
+                let startTime = null;
+            
+                function updateNumber(currentTime) {
+                    if (!startTime) startTime = currentTime;
+                    const progress = Math.min((currentTime - startTime) / duration, 1);
+                    const value = Math.floor(progress * (end - start) + start);
+                    element.textContent = value;
+                    if (progress < 1) {
+                        requestAnimationFrame(updateNumber);
+                    }
+                }
+                requestAnimationFrame(updateNumber);
+            }
+            
+            const statsSection = document.querySelector('.stats-container');
+            let statsAnimated = false;
+            
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !statsAnimated) {
+                        statsAnimated = true;
+                        animateNumber('pg-programs', 0, 3, 2000); 
+                        animateNumber('ALUMINI', 0, 2500, 3000); 
+                        animateNumber('academic-staff', 0, 75, 2000); 
+                        animateNumber('students', 0, 5244, 2000); 
+                        animateNumber('ug-programs', 0, 8, 2000); 
+                        animateNumber('faculty-phd', 0, 10, 2000); 
+                        animateNumber('admin-staff', 0, 30, 2000); 
+                        animateNumber('research-project', 0, 5, 2000); 
+                    }
+                });
+            }, { threshold: 0.5 }); // Start when 50% of the section is in view
+            
+            observer.observe(statsSection);
+            </script>
+            
+
+
+        <br><br>
+        
+        <div class="content-section">
+            <h2>Announcements & Events</h2><br><br>
+            <div class="slider-container">
+                <!-- Left Arrow Button -->
+                
+                
+                <!-- Grid Wrapper (Scrollable area) -->
+                <div class="grid-wrapper">
+                    <div class="grid-container">
+                        <div class="grid-item">
+                            <h3>Farewell for batch 2022 - 2023 students</h3>
+                            <p>Dr. Lazar, Finance Officer, Professor, Department of Commerce, Pondicherry University graced the occasion</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>Quiz Competition: "Battle of the brains"</h3>
+                            <p>Organized by the Knowledge Hub associated with Department of Computer Science in collaboration with Tiny Drops on 24th April 2025.</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>"Intellectual Property Rights"</h3>
+                            <p>The Department of Corporate Secretaryship in collaboration with Human and Legal Rights Club organized a seminar based "Insights on Intellectual Property Rights".</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>Awareness Programme </h3>
+                            <p>The Department of Corporate Secretaryship organized an Awareness Program on Intellectual Property Rights (IPR) on 22. 04. 2025.</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>Basics of counting and some of its applications </h3>
+                            <p>A seminar was conducted on 22nd April 2025, from 9:30 AM to 11:30 AM on the topic "Basics of Counting and Some of Its Applications".</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>LITSPIRE 2K25</h3>
+                            <p>Department of English successfully organized an intercollegiate literary event titled LITSPIRE 2K25 on 16th April 2025.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Arrow Button -->
+                
+            </div>
+        </div>
+        
+        </div>
+        
+        
+            
+    </div>
+    
+    </div>
+    <footer>
+        <p>&copy; 2024 Idhaya College of Arts and Science for Women. All Rights Reserved.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+let currentIndex = 0;
+const itemsPerPage = 3;
+const itemWidth = 280 + 30; // 280 = width of .grid-item, 30 = gap between items
+ // 280px width + 30px gap
+const container = document.querySelector('.grid-wrapper');
+const items = document.querySelectorAll('.grid-item');
+const totalItems = items.length;
+const maxIndex = totalItems - itemsPerPage;
+
+// Automatic slide every 3 seconds
+function autoSlide() {
+    currentIndex = (currentIndex < maxIndex) ? currentIndex + 1 : 0;
+    container.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+}
+
+// Start auto sliding
+setInterval(autoSlide, 3000);
+</script>
+
+
+    </script>
+    <script>
+        const bannerCarousel = document.querySelector('#mainBannerCarousel');
+        const carousel = new bootstrap.Carousel(bannerCarousel, {
+          interval: 5000,
+          ride: 'carousel'
+        });
+      </script>
+      
+      
+      
+</body>
+</html>

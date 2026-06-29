@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Online Admission System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1f2833;
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+        header {
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        form {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #1f2833;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        input, select, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #66fcf1;
+            border-radius: 8px;
+            background-color: #0b737e;
+            color: white;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+        input::placeholder, textarea::placeholder {
+            color: white;
+            opacity: 0.8;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #66fcf1;
+            background-color: white;
+            outline: none;
+            color: #1f2833;
+        }
+        label {
+            font-weight: bold;
+            color: #66fcf1;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Admission Form</h1>
+    </header>
+    <form id="applicationForm" enctype="multipart/form-data">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required>
+
+        <label for="gender">Gender:</label>
+        <select id="gender" name="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+        </select>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+
+        <label for="address">Address:</label>
+        <textarea id="address" name="address" rows="3" placeholder="Enter your address"></textarea>
+
+        <label for="course">Select Course:</label>
+        <select id="course" name="course">
+            <option value="bsc_cs">B.Sc Computer Science</option>
+            <option value="bcom">B.Com</option>
+            <option value="ba_eng">B.A English</option>
+        </select>
+
+        <label for="previous_school">Previous School/College:</label>
+        <input type="text" id="previous_school" name="previous_school" placeholder="Enter your previous institution">
+
+        <label for="grade">Percentage/Grade Obtained:</label>
+        <input type="text" id="grade" name="grade" placeholder="Enter your percentage/grade">
+
+        <label for="file">Upload Certificates:</label>
+        <input type="file" id="file" name="file" accept=".pdf,.doc,.jpg,.png">
+
+        <label for="parent_name">Parent/Guardian Name:</label>
+        <input type="text" id="parent_name" name="parent_name" placeholder="Enter parent/guardian name">
+
+        <label for="parent_contact">Parent/Guardian Contact:</label>
+        <input type="tel" id="parent_contact" name="parent_contact" placeholder="Enter contact number">
+
+        <label for="achievements">Achievements:</label>
+        <textarea id="achievements" name="achievements" rows="3" placeholder="Mention your achievements..."></textarea>
+
+        <label for="declaration">
+            <input type="checkbox" id="declaration" name="declaration" required>
+            I hereby declare that the information provided is true and correct.
+        </label>
+
+        <button type="submit">Submit Application</button>
+    </form>
+    <script>
+        document.getElementById('applicationForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+
+  const form = new FormData(e.target);
+  
+  // Convert checkbox value to Boolean
+  form.set('declaration', document.getElementById('declaration').checked);
+
+  try {
+    const response = await fetch('http://localhost:3000/api/submit-form', {
+      method: 'POST',
+      body: form,
+    });
+
+    if (response.ok) {
+      alert("Form submitted successfully!");
+      e.target.reset();
+    } else {
+      alert("Error submitting form.");
+    }
+  } catch (error) {
+    console.error("Error:", error);
+    alert("Something went wrong.");
+  }
+});
+
+</script>     
+</body>
+</html>

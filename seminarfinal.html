@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: white;
+        }
+        .hero {
+            background: url('seminar-banner.jpg') no-repeat center/cover;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        .hero h1 {
+            margin-bottom: 10px;
+        }
+        .container {
+            padding: 10px 0;
+            text-align: center;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 5px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .accordion-item {
+            background: white;
+            color: black;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .accordion-button {
+            font-weight: bold;
+        }
+        .accordion-button:not(.collapsed) {
+            background: #4cc3bb;
+            color: white;
+        }
+        .accordion-body img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>Engaging & Informative Seminars</h1>
+        <p>Enhance your knowledge with insightful discussions from industry experts.</p>
+    </section>
+    
+    <div class="container" style="margin-top: 0;">
+        <h2 class="section-title" style="margin-top: -20px;">Explore Seminar Topics</h2>
+        <div class="accordion" id="seminarAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                        Technology & Innovation
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#seminarAccordion">
+                    <div class="accordion-body">
+                        <img src="tech-seminar.jpg" alt="Technology & Innovation">
+                        Learn about AI, machine learning, and emerging trends in technology.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                        Business & Entrepreneurship
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#seminarAccordion">
+                    <div class="accordion-body">
+                        <img src="business-seminar.jpg" alt="Business & Entrepreneurship">
+                        Gain insights from successful entrepreneurs and business leaders.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                        Health & Wellness
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#seminarAccordion">
+                    <div class="accordion-body">
+                        <img src="health-seminar.jpg" alt="Health & Wellness">
+                        Understand mental health, nutrition, and fitness from professionals.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFour">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                        Environment & Sustainability
+                    </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#seminarAccordion">
+                    <div class="accordion-body">
+                        <img src="environment-seminar.jpg" alt="Environment & Sustainability">
+                        Discover ways to contribute to a greener and sustainable future.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

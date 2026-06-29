@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Timetable</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1f2833;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        select, input, button {
+            margin: 10px;
+            padding: 8px;
+            border-radius: 5px;
+            border: 2px solid #66fcf1;
+            background-color: #0b0c10;
+            color: white;
+            font-size: 16px;
+        }
+        table {
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #66fcf1;
+            text-align: center;
+        }
+        th {
+            background-color: #66fcf1;
+            color: #1f2833;
+        }
+        button {
+            background-color: #66fcf1;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #1f2833;
+            color: #66fcf1;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+        }
+        input {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 600px) {
+            select, input, button {
+                width: 100%;
+            }
+            table {
+                font-size: 12px;
+            }
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+    <script>
+        let timetable = {
+            'Semester 1': [['Monday', 'Math', 'English', 'Physics', 'Chemistry', 'Biology']],
+            'Semester 2': [['Tuesday', 'CS', 'Math', 'Physics', 'Web Tech', 'DBMS']]
+        };
+
+        function showTimetable() {
+            const semesterSelected = document.getElementById('semesterSelect').value;
+            const timetableTable = document.getElementById('timetableTable');
+            let rows = '';
+            if (timetable[semesterSelected]) {
+                timetable[semesterSelected].forEach(day => {
+                    rows += `<tr><td>${day[0]}</td><td>${day[1]}</td><td>${day[2]}</td><td>${day[3]}</td><td>${day[4]}</td><td>${day[5]}</td></tr>`;
+                });
+            }
+            timetableTable.innerHTML = `<tr><th>Day</th><th>Session 1</th><th>Session 2</th><th>Session 3</th><th>Session 4</th><th>Session 5</th></tr>` + rows;
+        }
+
+        function addTimetableEntry() {
+            const semesterSelected = document.getElementById('semesterSelect').value;
+            const day = document.getElementById('dayInput').value;
+            const session1 = document.getElementById('session1').value;
+            const session2 = document.getElementById('session2').value;
+            const session3 = document.getElementById('session3').value;
+            const session4 = document.getElementById('session4').value;
+            const session5 = document.getElementById('session5').value;
+
+            if (!semesterSelected || !day || !session1 || !session2 || !session3 || !session4 || !session5) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            if (!timetable[semesterSelected]) timetable[semesterSelected] = [];
+            timetable[semesterSelected].push([day, session1, session2, session3, session4, session5]);
+            showTimetable();
+        }
+    </script>
+</head>
+<body>
+    <header>Manage Timetable</header>
+    <label>Select Semester:</label>
+    <select id="semesterSelect" onchange="showTimetable()">
+        <option value="">--Select--</option>
+        <option value="Semester 1">Semester 1</option>
+        <option value="Semester 2">Semester 2</option>
+    </select>
+    <div style="overflow-x: auto; max-width: 100%;">
+        <table id="timetableTable"></table>
+    </div>
+    
+    <h3>Add or Update Timetable</h3>
+    <div class="form-group">
+        <label>Day:</label> <input type="text" id="dayInput">
+        <label>Session 1:</label> <input type="text" id="session1">
+        <label>Session 2:</label> <input type="text" id="session2">
+        <label>Session 3:</label> <input type="text" id="session3">
+        <label>Session 4:</label> <input type="text" id="session4">
+        <label>Session 5:</label> <input type="text" id="session5">
+        <button onclick="addTimetableEntry()">Add / Update</button>
+    </div>
+</body>
+</html>

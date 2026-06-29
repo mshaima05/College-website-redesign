@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1f2833;
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            color: white;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .content {
+            padding: 40px;
+        }
+        select, table, input, button {
+            margin: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #66fcf1;
+            background-color: #0b0c10;
+            color: white;
+            font-size: 16px;
+        }
+        option {
+            background-color: #1f2833;
+        }
+        .table-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #66fcf1;
+        }
+        th {
+            background-color: #66fcf1;
+            color: #1f2833;
+        }
+        td {
+            background-color: #0b0c10;
+        }
+        a, button {
+            color: #66fcf1;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid #66fcf1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        a:hover, button:hover {
+            background-color: #66fcf1;
+            color: #1f2833;
+            transform: scale(1.1);
+        }
+    </style>
+    <script>
+        let examResults = [];
+
+        function showInputFields() {
+            const semester = document.getElementById('semesterSelect').value;
+            document.getElementById('inputFields').style.display = semester ? 'block' : 'none';
+        }
+
+        function saveExamResult() {
+            const semester = document.getElementById('semesterSelect').value;
+            const subject = document.getElementById('subjectInput').value;
+            const internal1 = document.getElementById('internal1Input').value;
+            const internal2 = document.getElementById('internal2Input').value;
+            const sem = document.getElementById('semInput').value;
+
+            if (semester && subject && internal1 && internal2 && sem) {
+                examResults.push({
+                    semester: semester,
+                    subject: subject,
+                    internal1: internal1,
+                    internal2: internal2,
+                    sem: sem
+                });
+                alert('Exam result saved successfully!');
+                displayExamResults();
+            } else {
+                alert('Please fill all fields.');
+            }
+        }
+
+        function displayExamResults() {
+            const resultsTable = document.getElementById('resultsTable');
+            let rows = '';
+            examResults.forEach(result => {
+                rows += `<tr><td>${result.semester}</td><td>${result.subject}</td><td>${result.internal1}</td><td>${result.internal2}</td><td>${result.sem}</td></tr>`;
+            });
+            resultsTable.innerHTML = `<tr><th>Semester</th><th>Subject</th><th>Internal 1</th><th>Internal 2</th><th>Sem</th></tr>` + rows;
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Manage Exam Results</h1>
+    </header>
+    <div class="content">
+        <label for="semesterSelect">Select Semester:</label>
+        <select id="semesterSelect" onchange="showInputFields()">
+            <option value="">--Select Semester--</option>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+        </select>
+
+        <div id="inputFields" style="display:none;">
+            <input type="text" id="subjectInput" placeholder="Enter Subject"><br>
+            <input type="number" id="internal1Input" placeholder="Internal 1"><br>
+            <input type="number" id="internal2Input" placeholder="Internal 2"><br>
+            <input type="number" id="semInput" placeholder="Semester Exam"><br>
+            <button onclick="saveExamResult()">Save Exam Result</button>
+        </div>
+
+        <div class="table-container">
+            <table id="resultsTable"></table>
+        </div>
+        <a href="staffdashboard.html">Back to Dashboard</a>
+    </div>
+</body>
+</html>

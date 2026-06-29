@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Transportation</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1f2833, #4cc3bb);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+        .title {
+            font-size: 42px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 20px;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            justify-content: center;
+            align-items: stretch;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: left;
+            color: black;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .card-title {
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #1f2833;
+        }
+        .card-text {
+            font-size: 16px;
+            opacity: 0.9;
+            color: #333;
+            flex-grow: 1;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 12px 20px;
+            margin-top: 20px;
+            background: #4cc3bb;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+        .cta-button:hover {
+            background: #3ba89f;
+        }
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">College Transportation</h1>
+        <p class="subtitle">Our college provides a well-structured transportation system with modern, safe, and comfortable buses covering major routes.</p>
+        <div class="grid">
+            <div class="card">
+                <img src="https://www.idhayapdy.ac.in/cms/web/upload/gallery/front/3024003-WhatsApp%20Image%202024-12-14%20at%203.31.10%20PM.jpeg" alt="Luxury Buses">
+                <div class="card-content">
+                    <h3 class="card-title">Comfortable Buses</h3>
+                    <p class="card-text">Spacious buses with comfortable seating for a smooth and enjoyable ride.</p>
+                    <a href="#" class="cta-button">Learn More</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://www.idhayapdy.ac.in/cms/web/upload/gallery/front/220306-WhatsApp%20Image%202024-10-10%20at%206.49.17%20PM.jpeg" alt="Smart Route Planning">
+                <div class="card-content">
+                    <h3 class="card-title">Smart Routes</h3>
+                    <p class="card-text">Optimized routes covering all major locations for maximum convenience.</p>
+                    <a href="#" class="cta-button">Learn More</a>
+                </div>
+            </div>
+           <div class="card">
+                <img src="https://content3.jdmagicbox.com/comp/pondicherry/y6/0413px413.x413.120529160146.j4y6/catalogue/idhaya-college-of-arts-and-science-for-women-lawspet-pondicherry-pondicherry-medical-colleges-vuzpvr1ea8.jpg" alt="Eco-Friendly Transport">
+                <div class="card-content">
+                    <h3 class="card-title">Eco-Friendly Transport</h3>
+                    <p class="card-text">Our buses use sustainable energy to reduce carbon footprint and promote a greener campus.</p>
+                    <a href="#" class="cta-button">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Life - Clubs</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif; 
+    margin: 0; 
+    padding: 0;
+    color: white;
+}
+
+.container {
+    min-height: 100vh; /* Ensures it takes full height */
+    background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+        .sidebar {
+            width: 18%;
+            padding: 48px;
+            margin-left: -40px;
+            text-align: left;
+            margin-top:-30px;
+        }
+        .frame {
+            width: 69%;
+            padding: 20px;
+            margin-top:90px;
+            border-radius: 10px;
+            background: white;
+            color: black;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            overflow-y: auto;
+            max-height: 70vh;
+        }
+        .content-accordion {
+            background: #1f2833;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .sidebar-accordion {
+            background: #1f2833;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        .content-accordion:hover {
+            background: #4cc3bb;
+        }
+        .sidebar-accordion:hover {
+            background: #4cc3bb;
+        }
+        .panel {
+            display: none;
+            padding: 10px;
+            text-align: left;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .panel-intro
+        .intro { background: #d6eaf8; }
+        .activities {
+    background: #d4edda; 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 10px; 
+    display: none; /* Ensures it doesn't show until clicked */
+}
+
+.activity-img-container {
+    width: 48%; 
+    text-align: center;
+}
+
+.activity-img {
+    width: 90%;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.activity-desc {
+    font-size: 14px;
+    color: black;
+    margin-top: 5px;
+}
+
+h3{
+   font-size:30px; 
+}
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Stack sidebar on top */
+        height: auto;
+        padding: 20px;
+    }
+
+    .sidebar {
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .frame {
+        width: 100%;
+        margin-top: 20px;
+        max-height: none;
+        padding: 15px;
+    }
+
+    .activity-img-container {
+        width: 100%; /* Stack images in one column */
+    }
+
+    .activity-img {
+        width: 100%; /* Make images take full width */
+    }
+
+    .accordion {
+        font-size: 14px; /* Adjust font size for better fit */
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar" id="itemsList"></div>
+        <div class="frame" id="contentDisplay">Select a club to view details.</div>
+    </div>
+
+    <script>
+        const clubs = {
+    "Multimedia Club": {
+        intro: "Explore the world of digital creativity with the Multimedia Club!",
+        activities: "Photo walks, contests, expert sessions, and real-world photography projects.",
+        images: [
+            {src: "https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231005022309/6032622-4WhatsApp%20Image%202023-09-29%20at%2014.11.08.jpeg", desc: "Students capturing moments during a photo walk."}
+        ]
+    },
+    "Research and Development Club": {
+        intro: "A hub for tech enthusiasts!",
+        activities: "Coding bootcamps, inter-college hackathons, and AI & web development training.",
+        images: [
+            {src: "coding.jpg", desc: "Students participating in a late-night hackathon."}
+        ]
+    },
+    "Achievers Club": {
+        intro: "Unleash your inner performer!",
+        activities: "Stage performances, inter-college drama competitions, and scriptwriting sessions.",
+        images: [
+            {src: "drama.jpg", desc: "A live stage performance by drama club members."}
+        ]
+    },
+    "Knowledge Club": {
+        intro: "For all music lovers!",
+        activities: "Karaoke sessions, live performances, and musical composition workshops.",
+        images: [
+            {src: "music.jpg", desc: "Club members performing a musical piece at a college event."}
+        ]
+    },
+    "Cultural Club": {
+        intro: "Move to the rhythm!",
+        activities: "Regular dance workshops, cultural festival performances, and choreography sessions.",
+        images: [
+            {src: "dance.jpg", desc: "Students showcasing their talent during a dance competition."}
+        ]
+    },
+    "Harmony Club": {
+        intro: "Explore harmony and peace initiatives!",
+        activities: "Community service, meditation sessions, and awareness programs.",
+        images: [
+            {src: "harmony.jpg", desc: "Students participating in a harmony event."}
+        ]
+    },
+    "Eco and Gardening Club": {
+        intro: "Embrace nature and sustainability!",
+        activities: "Gardening workshops, eco-friendly drives, and green campus initiatives.",
+        images: [
+            {src: "eco.jpg", desc: "Students planting trees during a gardening session."}
+        ]
+    },
+    "Human and Legal Rights Club": {
+        intro: "Advocate for human and legal rights!",
+        activities: "Seminars, debates, and awareness campaigns on rights and justice.",
+        images: [
+            {src: "legal.jpg", desc: "Club members conducting a legal rights seminar."}
+        ]
+    },
+    "Entrepreneur Club": {
+        intro: "Develop entrepreneurial skills!",
+        activities: "Startup pitch competitions, business model workshops, and mentorship sessions.",
+        images: [
+            {src: "entrepreneur.jpg", desc: "Students presenting their business ideas to a panel."}
+        ]
+    },
+    "Innovation Club": {
+        intro: "Innovate and create!",
+        activities: "Tech challenges, invention showcases, and collaborative projects.",
+        images: [
+            {src: "innovation.jpg", desc: "Showcasing innovative student projects."}
+        ]
+    }
+};
+
+function showItems() {
+    let itemsList = document.getElementById("itemsList");
+    itemsList.innerHTML = "<h3>CLUBS</h3>";
+    Object.keys(clubs).forEach(item => {
+        let button = document.createElement("button");
+        button.innerText = item;
+        button.className = "sidebar-accordion"; // Updated class name
+        button.onclick = function() { showContent(item); };
+        itemsList.appendChild(button);
+    });
+}
+
+
+function showContent(item) {
+    let contentDisplay = document.getElementById("contentDisplay");
+    let club = clubs[item];
+
+    let imagesHtml = (club.images || []).map(img => `
+        <div class="activity-img-container">
+            <img src="${img.src}" alt="Activity Image" class="activity-img">
+            <p class="activity-desc">${img.desc}</p>
+        </div>
+    `).join("");
+
+    // Clear only the content section, not the sidebar
+    contentDisplay.innerHTML = "";
+
+    contentDisplay.innerHTML = `
+        <h2>${item}</h2>
+        <button class="content-accordion">Introduction</button>
+        <div class="panel intro" style="display: none;">${club.intro}</div>
+        <button class="content-accordion">Activities</button>
+        <div class="panel activities" style="display: none;">
+            <p>${club.activities}</p>
+            ${imagesHtml}
+        </div>
+    `;
+    
+    setupContentAccordion();
+}
+
+
+
+
+
+function setupContentAccordion() {
+    let acc = document.getElementsByClassName("content-accordion");
+    for (let i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            let panel = this.nextElementSibling;
+            
+            if (panel.classList.contains("activities")) {
+                panel.style.display = panel.style.display === "flex" ? "none" : "flex"; 
+            } else {
+                panel.style.display = panel.style.display === "block" ? "none" : "block";
+            }
+        });
+    }
+}
+
+
+        showItems();
+    </script>
+</body>
+</html>

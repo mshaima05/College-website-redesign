@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Portal Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1f2833;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            color: white;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        div {
+            margin-top: 20px;
+        }
+        input, select, button {
+            margin: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #66fcf1;
+            background-color: #0b0c10;
+            color: white;
+            font-size: 16px;
+        }
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>College Portal Login</h1>
+    </header>
+    <div>
+        <input type="text" id="idInput" placeholder="Enter ID"><br>
+        <input type="password" id="passwordInput" placeholder="Enter Password"><br>
+        <select id="roleSelect">
+            <option value="">Select Role</option>
+            <option value="admin">Admin</option>
+            <option value="student">Student</option>
+            <option value="staff">Staff</option>
+        </select><br>
+        <button onclick="login()">Login</button>
+    </div>
+
+    <script>
+        // Predefined sample login credentials
+        const credentials = {
+            admin: { id: "admin123", password: "adminpass" },
+            student: { id: "student123", password: "studentpass" },
+            staff: { id: "staff123", password: "staffpass" }
+        };
+    
+        function login() {
+            const id = document.getElementById('idInput').value;
+            const password = document.getElementById('passwordInput').value;
+            const role = document.getElementById('roleSelect').value;
+    
+            if (!id || !password || !role) {
+                alert('Please fill in all fields and select a role.');
+                return;
+            }
+    
+            // Check if the entered ID and password match the predefined credentials
+            if (credentials[role] && credentials[role].id === id && credentials[role].password === password) {
+                if (role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else if (role === 'student') {
+                    window.location.href = 'studashboard.html';
+                } else if (role === 'staff') {
+                    window.location.href = 'staffdashboard.html';
+                }
+            } else {
+                alert('Invalid ID or password. Please try again.');
+            }
+        }
+    </script>   
+</body>
+</html>

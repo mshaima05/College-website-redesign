@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Room Facility</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1f2833, #4cc3bb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin: auto;
+        }
+
+        .header {
+            margin: 20px;
+            background: linear-gradient(135deg, #1f2833, #4cc3bb);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 40px;
+            gap: 20px;
+        }
+
+        .text-section {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 20px;
+        }
+
+        .text-section h2 {
+            font-size: 2.2rem;
+            color: #1f2833;
+            margin-bottom: 15px;
+        }
+
+        .text-section p {
+            font-size: 1.2rem;
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .facilities ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .facilities ul li {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+            color: #333;
+        }
+
+        .facilities ul li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: #4cc3bb;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .image-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 300px;
+        }
+
+        .image-section img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .header {
+                padding: 30px;
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 30px;
+            }
+
+            .text-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .text-section p {
+                font-size: 1.1rem;
+            }
+
+            .facilities ul li {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .text-section {
+                padding-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .text-section h2 {
+                font-size: 1.6rem;
+            }
+
+            .text-section p {
+                font-size: 1rem;
+            }
+
+            .facilities ul li {
+                font-size: 1rem;
+            }
+
+            .image-section img {
+                max-width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px;
+                font-size: 1.5rem;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .text-section h2 {
+                font-size: 1.4rem;
+            }
+
+            .text-section p {
+                font-size: 0.9rem;
+            }
+
+            .facilities ul li {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">Medical Room Facility</div>
+        <div class="content">
+            <div class="text-section">
+                <h2>Ensuring Health & Safety</h2>
+                <p>Our Medical Room is equipped to handle first aid and emergency care, ensuring a safe and healthy campus for students and staff.</p>
+                <div class="facilities">
+                    <h3>Facilities and Services:</h3><br>
+                    <ul>
+                        <li>Immediate First Aid</li>
+                        <li>Certified Medical Staff</li>
+                        <li>Basic Medicines & Equipment</li>
+                        <li>Regular Health Check-ups</li>
+                        <li>24/7 Emergency Support</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="image-section">
+                <img src="https://idhayapdy.ac.in/cms/web/upload/gallery/content/20230408124433/6437551-37980ca69-139e-4386-a7c3-82e53b5efccf.jpg" alt="Medical Room">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

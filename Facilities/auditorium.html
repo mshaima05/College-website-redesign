@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Auditorium</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header */
+        .header-container {
+            text-align: center;
+            padding: 20px;
+            background: rgba(31, 40, 51, 0.9);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .header {
+            font-size: 40px;
+            font-weight: bold;
+            color: #4cc3bb;
+            margin-bottom: 10px;
+        }
+
+        .sub-header {
+            font-size: 18px;
+            color: #ffffff;
+            margin-top: 5px;
+        }
+
+        .auditorium-container {
+            max-width: 900px;
+            background: rgba(31, 40, 51, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #4cc3bb;
+            margin-top: 20px;
+        }
+
+        /* Carousel */
+        .carousel {
+            position: relative;
+            max-width: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .carousel-images {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel img {
+            width: 100%;
+            border-radius: 10px;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        /* Card Layout */
+        .features-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: #4cc3bb;
+            border-radius: 10px;
+            padding: 15px;
+            width: 45%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: scale(1.05);
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            color: #1f2833;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotate(360deg);
+        }
+
+        .feature-text {
+            color: #1f2833;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(31, 40, 51, 0.9);
+            margin-top: 20px;
+            font-size: 16px;
+            color: #4cc3bb;
+            border-radius: 5px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <div class="header">College Auditorium</div>
+        <div class="sub-header">A hub for grand events, seminars, and cultural programs</div>
+    </div>
+
+    <div class="auditorium-container">
+
+        <!-- Carousel -->
+        <h2>Gallery</h2>
+        <div class="carousel">
+            <div class="carousel-images">
+                <img src="https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20230426065856/3296086-0IMG_90951.JPG" alt="Auditorium Image 1">
+                <img src="https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20230925105212/5267971-3IMG-20230830-WA0119.jpg" alt="Auditorium Image 2">
+                <img src="https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231114071059/7242628-0IC10.jpeg" alt="Auditorium Image 3">
+                <img src="https://www.idhayapdy.ac.in/cms/web/upload/gallery/content/20231114071059/9217695-0IC11.jpeg" alt="Auditorium Image 3">
+            </div>
+            <button class="carousel-btn prev" onclick="prevSlide()">❮</button>
+            <button class="carousel-btn next" onclick="nextSlide()">❯</button>
+        </div>
+
+        <h2>Facilities</h2>
+        <div class="features-section">
+            <div class="feature-card">
+                <span class="feature-icon">🎤</span>
+                <span class="feature-text">State-of-the-art sound system</span>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎬</span>
+                <span class="feature-text">High-definition projection system</span>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💺</span>
+                <span class="feature-text">Seating capacity of 500+</span>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎭</span>
+                <span class="feature-text">Ideal for seminars & cultural events</span>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script>
+        let currentIndex = 0;
+        const images = document.querySelectorAll('.carousel img');
+        const totalImages = images.length;
+
+        function updateCarousel() {
+            const carousel = document.querySelector('.carousel-images');
+            carousel.style.transform = translateX(-${currentIndex * 100}%);
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalImages;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+            updateCarousel();
+        }
+    </script>
+
+</body>
+</html>

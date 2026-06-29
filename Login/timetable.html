@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Timetable</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1f2833;
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            color: white;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .content {
+            padding: 40px;
+        }
+        select, table {
+            margin: 20px auto;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #66fcf1;
+            background-color: #0b0c10;
+            color: white;
+            font-size: 16px;
+        }
+        option {
+            background-color: #1f2833;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #66fcf1;
+        }
+        th {
+            background-color: #66fcf1;
+            color: #1f2833;
+        }
+        td {
+            background-color: #0b0c10;
+        }
+        a {
+            color: #66fcf1;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid #66fcf1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        a:hover {
+            background-color: #66fcf1;
+            color: #1f2833;
+            transform: scale(1.1);
+        }
+    </style>
+    <script>
+        function showTimetable() {
+            const semester = document.getElementById('semesterSelect').value;
+            const timetableTable = document.getElementById('timetableTable');
+            const timetable = {
+                'Semester 1': [['Monday', 'Maths', 'English', 'Physics', 'Chemistry', 'Biology'],
+                               ['Tuesday', 'Physics', 'Maths', 'Chemistry', 'English', 'Biology'],
+                               ['Wednesday', 'Biology', 'Chemistry', 'Physics', 'Maths', 'English'],
+                               ['Thursday', 'English', 'Biology', 'Maths', 'Physics', 'Chemistry'],
+                               ['Friday', 'Chemistry', 'English', 'Biology', 'Physics', 'Maths']],
+                'Semester 2': [['Monday', 'C Programming', 'Java', 'Data Structures', 'Web Tech', 'DBMS'],
+                               ['Tuesday', 'DBMS', 'OS', 'Web Tech', 'Java', 'C Programming'],
+                               ['Wednesday', 'Data Structures', 'OS', 'C Programming', 'Web Tech', 'Java'],
+                               ['Thursday', 'Web Tech', 'DBMS', 'Java', 'Data Structures', 'OS'],
+                               ['Friday', 'OS', 'C Programming', 'Data Structures', 'DBMS', 'Web Tech']],
+                'Semester 3': [['Monday', 'PHP', 'Networking', 'Security', 'Project', 'AI'],
+                               ['Tuesday', 'AI', 'Robotics', 'Project', 'Security', 'Networking'],
+                               ['Wednesday', 'Robotics', 'AI', 'PHP', 'Project', 'Security'],
+                               ['Thursday', 'Project', 'Security', 'AI', 'Robotics', 'PHP'],
+                               ['Friday', 'Security', 'Networking', 'Robotics', 'AI', 'Project']]
+            };
+            let rows = '';
+            if (semester && timetable[semester]) {
+                timetable[semester].forEach(day => {
+                    rows += `<tr><td>${day[0]}</td><td>${day[1]}</td><td>${day[2]}</td><td>${day[3]}</td><td>${day[4]}</td><td>${day[5]}</td></tr>`;
+                });
+                timetableTable.innerHTML = `<tr><th>Day</th><th>Session 1</th><th>Session 2</th><th>Session 3</th><th>Session 4</th><th>Session 5</th></tr>` + rows;
+            } else {
+                timetableTable.innerHTML = '';
+            }
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>View Timetable</h1>
+    </header>
+    <div class="content">
+        <label for="semesterSelect">Select Semester:</label>
+        <select id="semesterSelect" onchange="showTimetable()">
+            <option value="">--Select--</option>
+            <option value="Semester 1">Semester 1</option>
+            <option value="Semester 2">Semester 2</option>
+            <option value="Semester 3">Semester 3</option>
+        </select>
+        <table id="timetableTable"></table>
+        <a href="studashboard.html">Back to Dashboard</a>
+    </div>
+</body>
+</html>

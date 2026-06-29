@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Announcements Carousel</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f4f4f4;
+      padding: 40px;
+    }
+
+    .content-section {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      max-width: 100%;
+      margin: auto;
+    }
+
+    .carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+  padding: 0 40px; /* Add padding to prevent overlap */
+  box-sizing: border-box;
+}
+
+    .carousel-container {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel-item {
+      flex: 0 0 calc(33.333% - 20px);
+      background-color: white;
+      padding: 20px;
+      min-height: 200px;
+      box-sizing: border-box;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .carousel-item h3 {
+      margin-top: 0;
+      color: #45a29e;
+    }
+
+    .carousel-item p {
+      color: #011327;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #1f2833;
+      color: white;
+      border: none;
+      font-size: 2rem;
+      padding: 10px 15px;
+      cursor: pointer;
+      z-index: 1;
+      border-radius: 5px;
+    }
+
+    
+    .carousel-btn.left {
+  left: 0;
+  transform: translate(-100%, -50%); /* Move left arrow completely outside */
+}
+
+.carousel-btn.right {
+  right: 0;
+  transform: translate(100%, -50%); /* Move right arrow completely outside */
+}
+
+  </style>
+</head>
+<body>
+  <div class="content-section">
+    <h2>Announcements & Events</h2><br><br>
+    <div class="carousel-wrapper">
+      <button class="carousel-btn left" onclick="scrollCarousel(-1)">&#10094;</button>
+      <div class="carousel-viewport">
+        <div class="carousel-container" id="carousel">
+          <div class="carousel-item">
+            <h3>Workshop on AI</h3>
+            <p>Learn AI tools and models with industry experts.</p>
+          </div>
+          <div class="carousel-item">
+            <h3>Cultural Fest 2024</h3>
+            <p>Music, dance, and drama performances by students.</p>
+          </div>
+          <div class="carousel-item">
+            <h3>Annual Sports Meet</h3>
+            <p>Track and field events open to all students.</p>
+          </div>
+          <div class="carousel-item">
+            <h3>Web Development Bootcamp</h3>
+            <p>3-day coding bootcamp on HTML, CSS, JS.</p>
+          </div>
+          <div class="carousel-item">
+            <h3>Guest Lecture: Women in Tech</h3>
+            <p>Inspiring talk by alumni working at Google.</p>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-btn right" onclick="scrollCarousel(1)">&#10095;</button>
+    </div>
+  </div>
+
+  <script>
+    let currentIndex = 0;
+    const container = document.getElementById("carousel");
+    const items = container.children;
+    const totalItems = items.length;
+    const visibleItems = 3;
+
+    function scrollCarousel(direction) {
+      const maxIndex = totalItems - visibleItems;
+      currentIndex += direction;
+
+      if (currentIndex < 0) currentIndex = 0;
+      if (currentIndex > maxIndex) currentIndex = maxIndex;
+
+      const itemWidth = items[0].offsetWidth + 20; // includes margin
+      container.style.transform = `translateX(-${itemWidth * currentIndex}px)`;
+    }
+  </script>
+</body>
+</html>

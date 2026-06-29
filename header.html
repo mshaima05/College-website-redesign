@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idhaya College of Arts and Science for Women</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Source Sans Pro', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+
+
+
+        body {
+            margin: 0;
+            background-color: #f4f4f4;
+            padding-top: 120px;
+        }
+
+        header {
+            position: fixed; /* Keeps the header at the top */
+    top: 0; /* Aligns it at the very top */
+    left: 0;
+    width: 100%; /* Spans the full viewport width */
+    z-index: 1000;
+    
+            background-color: #1f2833;
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-logo img {
+            height: 100px;
+            border-radius: 5px;
+        }
+
+        .header-logo strong {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .header-top a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 1rem;
+        }
+
+        nav {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            background-color: #0b0c10;
+            padding: 12px 0;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 10px 15px;
+            position: relative;
+            display: inline-block;
+            border-radius: 4px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        nav a:hover {
+            color: #66fcf1;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: #66fcf1;
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease-in-out;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #1f2833;
+            width: auto;
+            min-width: 180px;
+            padding: 10px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        nav li:hover .dropdown {
+            display: block;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dropdown a {
+            color: white;
+            padding: 8px 20px;
+            text-align: left;
+            white-space: nowrap;
+            display: block;
+            border-radius: 4px;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .dropdown a:hover {
+            background-color: #0b0c10;
+            font-weight: 600;
+        }
+        .college-name {
+            display: flex;
+            flex-direction: column;
+            font-family: 'Merriweather', serif;
+        }
+
+        .social-button,
+        .phone-icon {
+            background-color: #1f2833;
+            color: white;
+            padding: 15px;
+            height: 50px;
+            width: 50px;
+            /* font-size: 30px; */
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-button:hover,
+        .phone-icon:hover {
+            background-color: #0b0c10;
+        }
+
+        .section {
+            padding: 20px;
+        }
+
+        .header-content {
+            background-color: #1f2833;
+            color: white;
+            text-align: center;
+            padding: 20px 20px;
+            width:100%;
+            max-width: 1000px;
+            margin:0 auto;
+            border-radius: 10px;
+            box-sizing: border-box;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .header-content h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            animation: bounceIn 2s ease;
+        }
+
+</style>
+<body>
+        <header>
+        <div class="row">
+            <div>
+            </div>
+            <img class="col-md-2 logo" src="C:\Users\shaim\Downloads\logo-removebg-preview.png" alt="College Logo">
+            <div class="col-md-7">
+                <div class="college-name">
+                    <span style="font-size: larger"><strong>IDHAYA COLLEGE OF ARTS AND SCIENCE FOR WOMEN</strong></span>
+                    <span style="font-size: x-small">(Affiliated to Pondicherry University, Recognized with 2(f) status
+                        by UGC)</span>
+                    <span style="font-size: x-small">(Run by Franciscan Sisters of Immaculate Heart of Mary Congregation,
+                        Puducherry)</span>
+                    <span style="font-size: x-small;">Pakkamudayanpet, Puducherry - 605008.</span>
+                </div>
+            </div>
+            <div class="col-md-3 icons">
+                <a href="https://www.youtube.com/@idhayacollegepuducherry" target="_blank"
+                    class="social-button" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.instagram.com/idhayacollegepondy" target="_blank"
+                    class="social-button" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/idhayapdy" target="_blank" class="social-button"
+                    title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="tel:+1234567890" class="social-button" title="Call Us">
+                    <i class="fas fa-phone-alt"></i>
+                </a>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item" data-content="about-fihm">FIHM Pondicherry</a>
+                        <a href="#" class="dropdown-item" data-content="about-education">FIHM in Higher Education</a>
+                        <a href="#" class="dropdown-item" data-content="about-college">About College</a>
+                        <a href="#" class="dropdown-item" data-content="vision-mission">Vision & Mission</a>
+                        <a href="#" class="dropdown-item" data-content="founder-message">Founder Message</a>
+                        <a href="#" class="dropdown-item" data-content="secretary-message">Secretary & Principal Message</a>
+                        <a href="#" class="dropdown-item" >Department of English</a>
+
+                    </div>
+                </li>
+
+                <li><a href="#">Academics</a>
+                    <div class="dropdown">
+                        <a href="#">Syllabus</a>
+                        <a href="#">Guidelines</a>
+                        <a href="#">Exam Cell</a>
+                        <a href="#">University Rankholders</a>
+                        <a href="#">Scholarships</a>
+                    </div>
+                </li>
+                <li>
+                    <a href="#">Admissions</a>
+                    <div class="dropdown">
+                        <a href="#">Courses Offered</a>
+                        <a href="#">UGC 2F-Status</a>
+                        <a href="#">Admission Details</a>
+                        <a href="#">Admission Eligibility</a>
+                        <a href="#">Admission Procedure</a>
+                        <a href="#">College Profile</a>
+
+                    </div>
+                </li>
+                <li>
+                    <a href="#">Departments</a>
+                    <div class="dropdown">
+                        <a href="#">Computer Science</a>
+                        <a href="#">Computer Applications</a>
+                        <a href="#">Commerce</a>
+                        <a href="#">Corporate Secretaryship</a>
+                        <a href="#">Biochemistry</a>
+                        <a href="#">English</a>
+                        <a href="#">Physics</a>
+                        <a href="#">Mathematics</a>
+                    </div>
+                </li>
+                <li><a href="#">Campus Life</a>
+                    <div class="dropdown">
+                        <a href="#">Sports</a>
+                        <a href="#">Seminars</a>
+                        <a href="#">Workshops</a>
+                        <a href="#">Value Added Courses</a>
+                        <a href="#">Training</a>
+                        <a href="#">Students' Clubs</a>
+                        <a href="#">Students' Hubs</a>
+                        <a href="#">Students' Cells</a>
+
+                    </div>
+                </li>
+                <li><a href="#">Achievements</a></li>
+                <li><a href="#">Facilities</a>
+                    <div class="dropdown">
+                        <a href="#">Transport</a>
+                        <a href="#">Hostel</a>
+                        <a href="#">Laboratories</a>
+                        <a href="#">Library</a>
+                        <a href="#">Medical Room</a>
+                        <a href="#">Auditorium</a>
+                        <a href="#">Other Amenities</a>
+                    </div>
+                </li>
+                <li><a href="#">Placement</a></li>
+                <li><a href="#">Alumnae</a></li>
+                <li><a href="#">Examinations</a></li>
+                <li><a href="#">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+</body>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Playground & Canteen</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            background: rgba(31, 40, 51, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            margin: auto;
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: #4cc3bb;
+            margin-bottom: 10px;
+        }
+
+        .tab-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .tab {
+            background: #4cc3bb;
+            color: #1f2833;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .tab:hover {
+            background: #388e8e;
+        }
+
+        .content {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .active-content {
+            display: block;
+        }
+
+        /* New Photo Gallery */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .gallery img {
+            width: 45%;
+            border-radius: 10px;
+            transition: 0.3s ease-in-out;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .facility-section {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .facility {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            width: 45%;
+            transition: transform 0.3s;
+        }
+
+        .facility:hover {
+            transform: scale(1.05);
+        }
+
+        .facility-icon {
+            font-size: 40px;
+            color: #4cc3bb;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Other-Amenities</h1>
+
+        <!-- Tab Navigation -->
+        <div class="tab-container">
+            <div class="tab" onclick="showContent('playground')">Playground</div>
+            <div class="tab" onclick="showContent('canteen')">Canteen</div>
+        </div>
+
+        <!-- Playground Section -->
+        <div id="playground" class="content active-content">
+            <h2>Our College Playground</h2>
+            <p>The best space for sports enthusiasts to train and compete.</p>
+
+            <div class="facility-section">
+                <div class="facility">
+                    <div class="facility-icon">⚽</div>
+                    <h2>Sports Facilities</h2>
+                    <p>Includes football, basketball, volleyball, and a running track.</p>
+                </div>
+                <div class="facility">
+                    <div class="facility-icon">🏆</div>
+                    <h2>Training Programs</h2>
+                    <p>Special coaching sessions for students aiming to excel in sports.</p>
+                </div>
+            </div>
+
+            <!-- New Photo Gallery -->
+            <div class="gallery">
+                <img src="silam.jpg" alt="Playground View">
+                <img src="Sports.jpg" alt="Football Ground">
+                <img src="playground3.jpg" alt="Basketball Court">
+                <img src="playground4.jpg" alt="Athletics Track">
+            </div>
+            
+        </div>
+
+        <!-- Canteen Section -->
+        <div id="canteen" class="content">
+            <h2>Our College Canteen</h2>
+            <p>A wide range of delicious food items served fresh every day.</p>
+
+            <!-- New Photo Gallery -->
+            
+            <div class="facility-section">
+                <div class="facility">
+                    <div class="facility-icon">🍽️</div>
+                    <h2>Food Variety</h2>
+                    <p>Enjoy hygienic and delicious snacks, meals, and beverages.</p>
+                </div>
+                <div class="facility">
+                    <div class="facility-icon">☕</div>
+                    <h2>Relaxing Space</h2>
+                    <p>A comfortable area to relax and enjoy food with friends.</p>
+                </div>
+            </div>
+            <div class="gallery">
+                <img src="canteen.jpg" alt="Canteen Interior">
+                <img src="c2.jpg" alt="Food Counter">
+                <img src="c3.jpg" alt="Dining Area">
+                <img src="canteen4.jpg" alt="Menu Options">
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showContent(section) {
+            document.querySelectorAll('.content').forEach(content => {
+                content.classList.remove('active-content');
+            });
+            document.getElementById(section).classList.add('active-content');
+        }
+    </script>
+</body>
+</html>

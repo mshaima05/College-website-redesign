@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Diary</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8f1e4;
+        }
+        .book {
+            width: 600px;
+            height: 400px;
+            position: relative;
+            perspective: 1000px;
+        }
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-family: 'Arial', sans-serif;
+            border: 1px solid #ccc;
+            transform-origin: left;
+            transition: transform 0.6s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div id="diary" class="book">
+        <div class="page" id="cover">Cover Page</div>
+    </div>
+
+    <script>
+        const diary = document.getElementById("diary");
+        let currentPage = 0;
+        const totalPages = 100;
+        
+        function createPages() {
+    const pageContents = [
+        "Welcome to My Diary",
+        "Today was a great day!",
+        "I learned something new...",
+        "Met a new friend!",
+        "Explored a new place...",
+        "Had a productive study session.",
+        // Add more custom content up to 100 entries
+    ];
+
+    for (let i = 1; i <= totalPages; i++) {
+        let page = document.createElement("div");
+        page.classList.add("page");
+        page.innerText = pageContents[i - 1] || `Page ${i}`; // Default to "Page X" if no custom content
+        page.style.zIndex = totalPages - i;
+        diary.appendChild(page);
+    }
+}
+
+        function turnPage(forward) {
+            let pages = document.querySelectorAll(".page");
+            if (forward && currentPage < totalPages) {
+                pages[currentPage].style.transform = "rotateY(-180deg)";
+                currentPage++;
+            } else if (!forward && currentPage > 0) {
+                currentPage--;
+                pages[currentPage].style.transform = "rotateY(0deg)";
+            }
+        }
+        
+        createPages();
+        
+        diary.addEventListener("click", function(event) {
+            let rect = diary.getBoundingClientRect();
+            if (event.clientX > rect.left + rect.width / 2) {
+                turnPage(true);
+            } else {
+                turnPage(false);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: white;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            color: black;
+        }
+        .quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #1f2833;
+            margin: 20px 0;
+        }
+        .accordion-button:not(.collapsed) {
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833) !important;
+            color: white !important;
+        }
+        h2 {
+            font-family: 'Georgia', serif;
+            font-size: 2.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container text-center">
+        <h2 class="mb-3">LIBRARY</h2>
+        <p class="quote">“A library is not a luxury but one of the necessities of life.”</p>
+        <div class="accordion" id="libraryAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        Extensive Book Collection
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#libraryAccordion">
+                    <div class="accordion-body">
+                        <img src="library1.jpg" alt="Extensive Book Collection">
+                        <p>A diverse range of academic, reference, and general books.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        Digital Resources
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#libraryAccordion">
+                    <div class="accordion-body">
+                        <img src="library2.jpg" alt="Digital Resources">
+                        <p>Access to e-books, research papers, and online databases.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        Reading and Study Areas
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#libraryAccordion">
+                    <div class="accordion-body">
+                        <img src="library3.jpg" alt="Reading and Study Areas">
+                        <p>Quiet, comfortable spaces for focused learning.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFour">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                        Computer and Internet Access
+                    </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#libraryAccordion">
+                    <div class="accordion-body">
+                        <img src="library4.jpg" alt="Computer and Internet Access">
+                        <p>High-speed internet and digital catalogs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFive">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                        Library Management System
+                    </button>
+                </h2>
+                <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#libraryAccordion">
+                    <div class="accordion-body">
+                        <img src="library5.jpg" alt="Library Management System">
+                        <p>Automated system for easy book borrowing.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingSix">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                        Newspaper and Magazine Section
+                    </button>
+                </h2>
+                <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#libraryAccordion">
+                    <div class="accordion-body">
+                        <img src="library6.jpg" alt="Newspaper and Magazine Section">
+                        <p>Stay updated with news, periodicals, and trends.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

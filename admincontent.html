@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Content Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1f2833;
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            color: white;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .content {
+            padding: 40px;
+        }
+        input, select, button, table {
+            margin: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #66fcf1;
+            background-color: #0b0c10;
+            color: white;
+            font-size: 16px;
+        }
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #66fcf1;
+        }
+        th {
+            background-color: #66fcf1;
+            color: #1f2833;
+        }
+        td {
+            background-color: #0b0c10;
+        }
+        a, button {
+            color: #66fcf1;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid #66fcf1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        a:hover, button:hover {
+            background-color: #66fcf1;
+            color: #1f2833;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Admin Content Management</h1>
+    </header>
+    <div class="content">
+        <h2>Update Timetable</h2>
+        <select id="departmentSelect">
+            <option value="">Select Department</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Physics">Physics</option>
+        </select><br>
+        <input type="text" id="dayInput" placeholder="Day">
+        <input type="text" id="session1Input" placeholder="Session 1">
+        <input type="text" id="session2Input" placeholder="Session 2">
+        <input type="text" id="session3Input" placeholder="Session 3">
+        <input type="text" id="session4Input" placeholder="Session 4">
+        <input type="text" id="session5Input" placeholder="Session 5">
+        <button onclick="addTimetableEntry()">Update Timetable</button>
+
+        <h2>Update Notices</h2>
+        <input type="date" id="noticeDate" placeholder="Date">
+        <input type="text" id="noticeTitle" placeholder="Notice Title">
+        <input type="text" id="noticeDescription" placeholder="Description">
+        <button onclick="addNotice()">Update Notice</button>
+
+        <a href="admin.html">Back to Dashboard</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIHM Congregation - About Us</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Merriweather', serif;
+            color: #2c3e50;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        
+        .header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: #ffffff;
+            
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: bold;
+           
+            text-transform: uppercase;
+        }
+
+        .header h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #ffffff;
+        }
+
+        
+        .about-container {
+            padding: 40px 50px;
+        }
+
+        .fihm-title {
+            font-size: 2.6rem;
+            font-weight: bold;
+            color: #1f2833;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .about-logo-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .about-logo {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .stat-boxe {
+            background: #e9f7f6;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-boxe h3 {
+            font-size: 2.4rem;
+            color: #4cc3bb;
+        }
+
+        .stat-boxe p {
+            font-size: 1.2rem;
+            color: #1f2833;
+            margin-top: 10px;
+        }
+
+        .about-text-wrapper {
+            margin-bottom: 40px;
+        }
+
+        .about-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1f2833;
+            margin-bottom: 20px;
+        }
+
+        .about-subtitle {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #e63946;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .about-text-wrapper p {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #333333;
+            text-align: justify;
+        }
+
+        .about-highlights {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .highlight {
+            background: #f9f9f9;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            margin: 0 15px;
+        }
+
+        .highlight i {
+            font-size: 2.5rem;
+            color: #4cc3bb;
+            margin-bottom: 10px;
+        }
+
+        .highlight h4 {
+            font-size: 1.5rem;
+            color: #1f2833;
+            margin-bottom: 10px;
+        }
+
+        .highlight p {
+            font-size: 1.2rem;
+            color: #333333;
+        }
+
+        .learn-more-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            background-color: #4cc3bb;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.3s ease;
+        }
+
+        .learn-more-btn:hover {
+            background-color: #1f2833;
+        }
+
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            color: #ffffff;
+        }
+
+        .footer p {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .footer strong {
+            color: #a8dadc;
+        }
+
+        
+        @media (max-width: 768px) {
+            .about-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-logo {
+                width: 120px;
+                height: 120px;
+            }
+
+            .learn-more-btn {
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+
+            .highlight {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <header class="header">
+        <h1>FIHM Congregation</h1>
+        <h2>Empowering Women, Transforming Lives</h2>
+    </header>
+
+    
+    <section id="about-fihm" class="about-section">
+        <div class="about-container">
+            
+            <h1 class="fihm-title">FIHM Congregation</h1>
+
+            
+            <div class="about-logo-container">
+                <img src="https://idhayapdy.ac.in/media/images/fihm_logo.png" alt="FIHM Logo" class="about-logo">
+            </div>
+
+            
+            <div class="about-stats">
+                <div class="stat-boxe">
+                    <h3>180+</h3>
+                    <p>Years of Excellence</p>
+                </div>
+                <div class="stat-boxe">
+                    <h3>100K+</h3>
+                    <p>Women Empowered</p>
+                </div>
+                <div class="stat-boxe">
+                    <h3>10</h3>
+                    <p>Colleges Nationwide</p>
+                </div>
+            </div>
+
+    
+            <div class="about-text-wrapper">
+                <h2 class="about-title">Who We Are</h2>
+                <p class="about-subtitle"><strong>Empowering Women, Transforming Lives</strong></p>
+                <p style="color:black">
+                    Established in 1844 in Pondicherry, the <strong>Franciscan Sisters of the Immaculate Heart of Mary (FIHM)</strong> Congregation has been a beacon of hope for oppressed women, working to eradicate social injustices and provide education opportunities.
+                </p>
+                <p style="color:black">
+                    Today, FIHM runs a network of institutions ranging from primary schools to colleges, emphasizing higher education for marginalized women. By prioritizing quality education, we create self-reliant individuals and uplift the communities we serve.
+                </p>
+            </div>
+
+            
+            <div class="about-highlights">
+                <div class="highlight">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>10 Colleges</h4>
+                    <p>Providing serene environments for academic excellence.</p>
+                </div>
+                <div class="highlight">
+                    <i class="fas fa-users"></i>
+                    <h4>Empowering Communities</h4>
+                    <p>Focusing on less privileged and rural women.</p>
+                </div>
+                <div class="highlight">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>Career-Oriented</h4>
+                    <p>Technical and vocational training for employability.</p>
+                </div>
+            </div>
+
+            
+            
+        </div>
+    </section>
+
+    
+</div>
+
+</body>
+</html>

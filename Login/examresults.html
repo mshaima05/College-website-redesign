@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1f2833;
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background: linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            color: white;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .content {
+            padding: 40px;
+        }
+        select, table {
+            margin: 20px auto;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #66fcf1;
+            background-color: #0b0c10;
+            color: white;
+            font-size: 16px;
+        }
+        option {
+            background-color: #1f2833;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #66fcf1;
+        }
+        th {
+            background-color: #66fcf1;
+            color: #1f2833;
+        }
+        td {
+            background-color: #0b0c10;
+        }
+        a {
+            color: #66fcf1;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid #66fcf1;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        a:hover {
+            background-color: #66fcf1;
+            color: #1f2833;
+            transform: scale(1.1);
+        }
+    </style>
+    <script>
+        function showResults() {
+            const semester = document.getElementById('semesterSelect').value;
+            const resultTable = document.getElementById('resultTable');
+            const results = {
+                'Semester 1': [['Maths', 'A', 'A+', 'A'], ['Science', 'B', 'A', 'A-'], ['English', 'A-', 'A', 'A+']],
+                'Semester 2': [['Physics', 'B+', 'A', 'A-'], ['Chemistry', 'A', 'B+', 'A'], ['Biology', 'A', 'A-', 'A+']],
+                'Semester 3': [['C Programming', 'A', 'A+', 'A'], ['Java', 'A-', 'A', 'A+'], ['Data Structures', 'A', 'A-', 'A']],
+                'Semester 4': [['Web Tech', 'A', 'B+', 'A-'], ['DBMS', 'B+', 'A', 'A'], ['OS', 'A-', 'A', 'A+']],
+                'Semester 5': [['PHP', 'A-', 'A', 'A+'], ['Networking', 'A', 'A-', 'A'], ['Security', 'A+', 'A', 'A-']],
+                'Semester 6': [['Project', 'B+', 'A-', 'A'], ['AI', 'A-', 'A', 'A+'], ['Robotics', 'A', 'A', 'A']]
+            };
+            let rows = '';
+            if (semester && results[semester]) {
+                results[semester].forEach(subject => {
+                    rows += `<tr><td>${subject[0]}</td><td>${subject[1]}</td><td>${subject[2]}</td><td>${subject[3]}</td></tr>`;
+                });
+                resultTable.innerHTML = `<tr><th>Subject</th><th>Internal 1</th><th>Internal 2</th><th>Semester Marks</th></tr>` + rows;
+            } else {
+                resultTable.innerHTML = '';
+            }
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Exam Results</h1>
+    </header>
+    <div class="content">
+        <label for="semesterSelect">Select Semester:</label>
+        <select id="semesterSelect" onchange="showResults()">
+            <option value="">--Select--</option>
+            <option value="Semester 1">Semester 1</option>
+            <option value="Semester 2">Semester 2</option>
+            <option value="Semester 3">Semester 3</option>
+            <option value="Semester 4">Semester 4</option>
+            <option value="Semester 5">Semester 5</option>
+            <option value="Semester 6">Semester 6</option>
+        </select>
+        <table id="resultTable"></table>
+        <a href="studashboard.html">Back to Dashboard</a>
+    </div>
+</body>
+</html>

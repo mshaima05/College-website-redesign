@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratories</title>
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #eef2f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+        }
+
+        .container {
+            width: 90vw;
+            background: linear-gradient(45deg, #1f2833, #4cc3bb, #1f2833);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 3.5vw;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            border-bottom: 3px solid white;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        p.intro {
+            text-align: center;
+            font-size: 1.5vw;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .facility {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .facility:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .facility:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .facility-content {
+            width: 50%;
+            padding: 20px;
+        }
+
+        .facility h3 {
+            font-size: 2.2vw;
+            color: #606060;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+        }
+
+        .facility h3 i {
+            margin-right: 10px;
+            color: black;
+            font-size: 2.5vw;
+            animation: floatIcon 3s infinite alternate;
+        }
+
+        @keyframes floatIcon {
+            0% {
+                transform: translateY(0px);
+            }
+            100% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .facility p {
+            font-size: 1.3vw;
+            color: white;
+            font-weight: 300;
+        }
+
+        .facility img {
+            width: 45%;
+            max-width: 400px;
+            border-radius: 15px;
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .facility img:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .facility {
+                flex-direction: column;
+                text-align: center;
+            }
+            .facility:nth-child(even) {
+                flex-direction: column;
+            }
+            .facility-content, .facility img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>LABORATORIES</h2>
+        <p class="intro">We believe that practical learning plays a crucial role in shaping a student's academic journey. Our state-of-the-art laboratories are equipped with the latest technology and resources to provide hands-on experience in various disciplines. These labs serve as a hub for research, experimentation, and innovation, fostering a deeper understanding of theoretical concepts.</p>
+        
+        <div class="facility">
+            <div class="facility-content">
+                <h3><i class="fas fa-laptop-code"></i> Computer Science Lab</h3>
+                <p>The Computer Science Lab is equipped with high-performance systems and cutting-edge software for AI, cybersecurity, and networking. Students gain hands-on experience in data structures, 
+                    algorithms, cloud computing, and blockchain technology. The lab supports advanced research in emerging fields like machine learning and IoT. High-speed internet and dedicated servers 
+                    ensure seamless project execution.</p>
+            </div>
+            <img src="books.jpg" alt="Library Books">
+        </div>
+
+        <div class="facility">
+            <div class="facility-content">
+                <h3><i class="fas fa-flask"></i> Chemistry Lab</h3>
+                <p>Our Chemistry Lab provides a well-equipped space for students to conduct experiments in organic, inorganic, and analytical chemistry. Advanced instruments support molecular studies, 
+                    chemical reactions, and material analysis. The lab ensures safety standards with proper ventilation and protective equipment. Practical exposure helps students develop strong analytical 
+                    and research skills in chemistry.</p>
+            </div>
+            <img src="digital-resources.jpg" alt="Digital Library">
+        </div>
+        <div class="facility">
+            <div class="facility-content">
+                <h3><i class="fas fa-atom"></i> Physics Lab</h3>
+                <p>Our Physics Lab provides students with a practical understanding of fundamental and advanced physics concepts. It is equipped with modern apparatus for optics, electromagnetism, 
+                    quantum mechanics, and nanotechnology experiments. The lab encourages research and innovation through real-world applications. Safety measures and high-quality instruments ensure 
+                    accurate and reliable experimentation.</p>
+            </div>
+            <img src="study-area.jpg" alt="Reading and Study Area">
+        </div>
+
+        <div class="facility">
+            <div class="facility-content">
+                <h3><i class="fas fa-code"></i> Computer Applications Lab</h3>
+                <p>The Computer Applications Lab focuses on software development, web technologies, and database management. It provides students with practical exposure to programming languages, 
+                    mobile app development, and enterprise applications. Equipped with modern tools and frameworks, the lab fosters innovation in software engineering. Regular workshops and project-based 
+                    learning enhance problem-solving skills.</p>
+            </div>
+            <img src="computer-access.jpg" alt="Library Computers">
+        </div>
+
+        <div class="facility">
+            <div class="facility-content">
+                <h3><i class="fas fa-microchip"></i> Electronics Lab</h3>
+                <p>The Electronics Lab offers cutting-edge tools and equipment for circuit design, microcontrollers, and embedded systems. Students explore digital and analog electronics, VLSI design, 
+                    and communication systems through hands-on experiments. The lab supports innovative projects in automation, robotics, and IoT. Modern testing and measurement devices ensure precision and 
+                    efficiency in learning.
+                    </p>
+            </div>
+            <img src="research-help.jpg" alt="Library Research Assistance">
+        </div>
+    </div>
+</body>
+</html>
+

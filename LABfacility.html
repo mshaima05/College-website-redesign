@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab Facilities</title>
+    <!-- Bootstrap CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+<!-- Optional: Bootstrap JS (for dynamic components like carousel) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f1f1f1, #e2e8f0);
+            color: #000000;
+        }
+
+        .pagehead {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            padding-top: 30px;
+            margin-bottom: 30px;
+            color: #1b1b56;
+            text-align:left;
+        }
+
+        .lab-description {
+            text-align: left;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #1f2833;
+            line-height: 1.6;
+        }
+
+        .software-section {
+            margin-bottom: 50px;
+        }
+
+        .software-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #1b1b56;
+        }
+
+        .software-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            justify-items: center;
+        }
+
+        .software-card {
+            background:linear-gradient(45deg, #66fcf1, #1f2833);
+            padding: 20px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 300px;
+            text-align: center;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideIn 1s ease-out forwards;
+        }
+
+        .software-card:nth-child(n) {
+            animation-delay: calc(var(--order) * 0.2s);
+        }
+
+        .software-card i {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #ffffff;
+            animation: bounce 1.5s infinite alternate;
+        }
+
+        .software-card p {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        .carousel-caption {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .container {
+    display: block !important;
+    width: 100%;
+    max-width: 1200px; /* Adjust as needed */
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2 class="pagehead">Lab Facilities</h2>
+    
+    <p class="lab-description">
+        Our computer lab is equipped with <strong>60 high-performance systems</strong>, an <strong>LCD projector</strong>, and a <strong>100 Mbps fiber-optic internet connection</strong>. Wireless access is also available for laptops and mobile devices to enhance the learning experience.
+    </p>
+
+    <div class="software-section">
+        <h3 class="software-title">Software Available</h3>
+        <div class="software-list">
+            <div class="software-card" style="--order:1;"><i class="fa-brands fa-windows"></i><p>Windows XP</p></div>
+            <div class="software-card" style="--order:2;"><i class="fa-solid fa-file-word"></i><p>MS Office</p></div>
+            <div class="software-card" style="--order:3;"><i class="fa-brands fa-java"></i><p>JDK 1.6</p></div>
+            <div class="software-card" style="--order:4;"><i class="fa-solid fa-code"></i><p>Turbo C++</p></div>
+            <div class="software-card" style="--order:5;"><i class="fa-brands fa-microsoft"></i><p>Visual Studio</p></div>
+            <div class="software-card" style="--order:6;"><i class="fa-brands fa-java"></i><p>NetBeans</p></div>
+            <div class="software-card" style="--order:7;"><i class="fa-solid fa-calculator"></i><p>Scilab</p></div>
+            <div class="software-card" style="--order:8;"><i class="fa-solid fa-pen-nib"></i><p>LaTeX</p></div>
+            <div class="software-card" style="--order:9;"><i class="fa-brands fa-python"></i><p>Python</p></div>
+        </div>
+    </div>
+
+    <div class="carousel-section">
+        <h2 class="text-center">Lab Photos</h2>
+
+        <div id="labCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://idhayapdy.ac.in/media/images/labs/computerscience/1.jpg" class="d-block w-100">
+                    <div class="carousel-caption">
+                        <h5>Modern Computer Systems</h5>
+                        <p>State-of-the-art computers to enhance student productivity.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://idhayapdy.ac.in/media/images/labs/computerscience/2.jpg" class="d-block w-100">
+                    <div class="carousel-caption">
+                        <h5>Advanced LCD Projector</h5>
+                        <p>Perfect for collaborative presentations and lectures.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://idhayapdy.ac.in/media/images/labs/computerscience/3.jpg" class="d-block w-100">
+                    <div class="carousel-caption">
+                        <h5>Efficient Internet Connectivity</h5>
+                        <p>High-speed fiber-optic internet for seamless learning.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#labCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#labCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+</div>
+<script>
+    if (!document.querySelector('link[href*="bootstrap.min.css"]')) {
+        let link = document.createElement('link');
+        link.rel = "stylesheet";
+        link.href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css";
+        document.head.appendChild(link);
+    }
+</script>
+
+</body>
+</html>
